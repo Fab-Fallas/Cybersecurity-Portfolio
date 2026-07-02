@@ -16,8 +16,6 @@ The lab environment includes Linux-based systems monitored through centralized S
 * MITRE ATT&CK mapping for detected techniques
 * Practical SOC workflow simulation in a virtualized lab environment
 
-![image.png](attachment:c3dce5a2-d607-402b-80d2-bc2b1ee2fe30:92b477ad-a238-40f9-a339-43a6471c25c8.png)
-
 # 1. Overview
 
 > This lab simulates a brute-force attack against an SSH service in a controlled environment.
@@ -90,7 +88,7 @@ ping-c4192.168.56.20
 sudo systemctl statusssh
 ```
 
-![image.png](attachment:a11dfcf2-54c2-4e6d-80ab-3787063e4db8:image.png)
+![Status](./images/1-sudo-systemctl-status-ssh.png)
 
 **Result:**
 
@@ -104,13 +102,13 @@ sudo systemctl statusssh
 sudo systemctl status wazuh-agent
 ```
 
-![image.png](attachment:fc3f0afa-41d7-4c30-a0b6-1b4182ea274a:image.png)
+![StatusWazuh](./images/2-sudo-systemctl-status-wazuh-agent.png)
 
 **Result:**
 
 - Agent active and connected to Wazuh server
 
-![image.png](attachment:67603e47-3b3c-40f5-9cea-9633b713dd7f:image.png)
+![WazuhServer](./images/3-Wazuh-server.png)
 
 ---
 
@@ -120,7 +118,7 @@ sudo systemctl status wazuh-agent
 nmap-sT192.168.56.20
 ```
 
-![image.png](attachment:ad8f77da-4de4-4a32-9a02-757cee21ec16:image.png)
+![Nmap](./images/4-nmap-sT192.168.56.20.png)
 
 **Result:**
 
@@ -164,7 +162,7 @@ nmap-sT192.168.56.20
 hydra-l testuser-P passwords.txtssh://192.168.56.20
 ```
 
-![image.png](attachment:9a0e7f73-01ae-4235-8cfc-e5e4c4e0168b:image.png)
+![hydra](./images/5-hydra-l-testuser-.png)
 
 ---
 
@@ -174,7 +172,7 @@ hydra-l testuser-P passwords.txtssh://192.168.56.20
 - Generate repeated failed login attempts
 - Create log activity for further analysis
     
-    ![image.png](attachment:a2c42438-c40a-4ec9-8c37-a6af94e19f7e:image.png)
+    ![attack](./images/6-brute-force-attack-against-SSH.png)
     
 
 ---
@@ -216,7 +214,7 @@ Although the main analysis is performed in the next phase, during execution it w
 
 # Endpoint Log Analysis
 
-![image.png](attachment:0f0abc15-2557-43d7-965c-9e86b8d106aa:image.png)
+![endpoint](./images/7-Endpoint-Log-Analysis.png)
 
 ## Description
 
@@ -234,7 +232,7 @@ Although the main analysis is performed in the next phase, during execution it w
 /var/log/auth.log
 ```
 
-![image.png](attachment:75657d27-79cb-419d-86d1-bffa3a50a2eb:image.png)
+![var-log](./images/8-varlogauth.log.png)
 
 ---
 
@@ -246,7 +244,7 @@ Although the main analysis is performed in the next phase, during execution it w
 sudogrep -i "failed\|invalid" /var/log/auth.log
 ```
 
-![image.png](attachment:75657d27-79cb-419d-86d1-bffa3a50a2eb:image.png)
+![var-log-i](./images/9-varlogauth.log.png)
 
 ---
 
@@ -256,7 +254,7 @@ sudogrep -i "failed\|invalid" /var/log/auth.log
 sudogrep"192.168.56.30" /var/log/auth.log |wc-l
 ```
 
-![image.png](attachment:ca5252f6-09e7-44b0-96bc-7477ea504b71:image.png)
+![var-log-wc-1](./images/10-varlogauth.log.png)
 
 ---
 
@@ -402,7 +400,7 @@ A new rule was created to detect multiple failed authentication attempts from th
 </group>
 ```
 
-![image.png](attachment:25a125a2-e586-467b-8148-83ddeddd9eda:image.png)
+![Rules](./images/11-Custom-Rule-Implementation.png)
 
 ---
 
@@ -435,7 +433,7 @@ To validate the rule:
 2. Multiple failed authentication attempts were generated
 3. Wazuh events were monitored in real-time
 
-![image.png](attachment:00305b81-d0c6-4549-aa2e-0e4f55b9384a:image.png)
+![ValidationProcess](./images/12-Validation-Process.png)
 
 ---
 
@@ -444,7 +442,7 @@ To validate the rule:
 > The custom rule (ID 100001) was successfully triggered after multiple failed SSH login attempts from the same source IP.
 > 
 
-![image.png](attachment:6eb14dbe-c45d-4bea-b522-ab7c37d525d4:image.png)
+![Detection-Result](./images/13-Detection-Result.png)
 
 ---
 
@@ -516,7 +514,7 @@ The following configuration was added to `ossec.conf`:
 </active-response>
 ```
 
-![image.png](attachment:df68adc7-f45a-4f1c-a1ae-3a6f86138d56:image.png)
+![ResponseConfiguration](./images/14-Active-Response-Configuration.png)
 
 ---
 
@@ -560,7 +558,7 @@ active-response/bin/firewall-drop: Starting
 active-response/bin/firewall-drop: add
 ```
 
-![image.png](attachment:a3564a03-e66a-45a9-be52-beee03f38469:image.png)
+![EvidenceofExecution](./images/15-Evidence-of-Execution.png)
 
 ---
 
@@ -572,7 +570,7 @@ From the attacker machine (Kali):
 [ERROR] could not connect to ssh://192.168.56.20:22 - Timeout connecting
 ```
 
-![image.png](attachment:bcc1e7ab-3407-4b0e-a058-182c94bf9b77:image.png)
+![BlockingResult](./images/16-Attack-Blocking-Result.png)
 
 ---
 
@@ -600,7 +598,7 @@ sudo iptables-L-n
 DROP  all  --  192.168.56.30  0.0.0.0/0
 ```
 
-![image.png](attachment:fbf9b8f3-bd23-45cb-a726-6553e5812a65:image.png)
+![FirewallVerification](./images/17-Firewall-Verification.png)
 
 ---
 
