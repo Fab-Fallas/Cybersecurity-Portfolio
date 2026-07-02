@@ -59,7 +59,7 @@ Severity: 3 (decoder level) - Expected in current tuning phase
 
 ### Evidence
 
-![Suricata](../Images/Suricata Fast Log.png)
+![Suricata](../images/Suricata-Fast-Log.png)
 
 Analysis
 
