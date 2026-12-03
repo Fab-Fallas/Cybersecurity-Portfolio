@@ -8,7 +8,7 @@ Cybersecurity student at Universidad Cenfotec, with **one academic term remainin
 
 Career focus: SOC Analyst, Junior Cybersecurity Analyst, IT Support and Network & Infrastructure Security.
 
-[Professional website — V3.0 source](docs/index.html) · [Deployment instructions](docs/WEBSITE-DEPLOYMENT.md)
+**[View Professional Portfolio](https://fab-fallas.github.io/Cybersecurity-Portfolio/)**
 
 ## Professional client experience
 
