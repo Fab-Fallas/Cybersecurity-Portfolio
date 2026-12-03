@@ -1,3 +1,7 @@
+# SSH Authentication Investigation
+
+**Disposition:** Controlled repeated SSH authentication failures detected; successful compromise not demonstrated.
+
 ## Objective
 
 Simulate repeated SSH authentication failures from an external host (Kali Linux) against a monitored Ubuntu endpoint and validate detection through Wazuh SIEM.
@@ -100,3 +104,6 @@ The repeated login failures from a single source strongly align with brute-force
 ## Conclusion
 
 This lab successfully demonstrated the detection of SSH brute-force activity using Wazuh SIEM. It highlights how repeated authentication failures from a single external source can be identified and analyzed to detect potential credential-based attacks.
+
+
+[Back to SOC overview](../../README.md)
