@@ -1,3 +1,7 @@
+# Windows Authentication Failure Investigation
+
+**Disposition:** Local interactive authentication failures observed; no remote compromise established.
+
 ## Objective
 
 Simulate failed logon attempts on a Windows endpoint and validate detection through Wazuh SIEM.
@@ -99,3 +103,6 @@ Although Wazuh maps this alert to **T1078 (Valid Accounts)**, the observed behav
 ## Conclusion
 
 This lab validated the ability of Wazuh SIEM to detect and process Windows authentication failure events. It also provided a foundational understanding of how failed logons are recorded, analyzed, and interpreted in a SOC environment.
+
+
+[Back to SOC overview](../../README.md)

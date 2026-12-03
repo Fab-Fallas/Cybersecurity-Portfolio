@@ -1,3 +1,7 @@
+# SMB Authentication Investigation
+
+**Disposition:** Network-based NTLM authentication failures consistent with the simulated credential-guessing scenario.
+
 ## Objective
 
 Simulate a brute-force attack from an external machine (Kali Linux) against a Windows endpoint using SMB authentication and detect the activity using Wazuh SIEM.
@@ -27,11 +31,7 @@ Multiple authentication attempts were executed using a password wordlist against
 
 ![CrackMapExec](../images/lab03-SMB-CrackMapExec-attack-simulation.png)
 
-<aside>
-
 CrackMapExec was used instead of Hydra due to better compatibility with modern SMB implementations, reflecting real-world offensive tooling.
-
-</aside>
 
 ## Detection
 
@@ -90,3 +90,6 @@ This behavior is consistent with a **brute-force attack over SMB**.
 - Restrict SMB access to trusted hosts only
 - Monitor repeated failed authentication attempts
 - Use network segmentation to limit lateral movement
+
+
+[Back to SOC overview](../../README.md)

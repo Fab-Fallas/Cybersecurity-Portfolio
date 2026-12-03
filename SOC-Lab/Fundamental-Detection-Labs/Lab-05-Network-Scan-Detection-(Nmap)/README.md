@@ -1,3 +1,7 @@
+# Network Service Discovery Investigation
+
+**Disposition:** Indirect host indicators observed; dedicated scan alert and packet-level confirmation not established in this lab.
+
 ## Objective
 
 Simulate a network scan from an attacker machine (Kali Linux) against a monitored Linux endpoint and analyze how scan activity is reflected in host-based logs using Wazuh SIEM.
@@ -24,19 +28,19 @@ A network scan was performed using Nmap from the attacker machine:
 nmap -sS -p- 192.168.56.20
 ```
 
-![image.png](attachment:ddb0d7f0-45af-4a33-987a-31c3eab50b76:image.png)
+> Evidence gap: original attachment is not available in this repository.
 
 ## Detection
 
-Although Wazuh does not explicitly classify port scanning as a standalone alert, multiple anomalous SSH-related events were detected during the scan.
+Although no standalone port-scan alert was observed in this configuration, multiple anomalous SSH-related events were detected during the scan.
 
-![image.png](attachment:e5c34101-723d-4364-a535-c772cb03564f:image.png)
+> Evidence gap: original attachment is not available in this repository.
 
 ## Host Log Evidence
 
 System logs from the Ubuntu agent revealed multiple suspicious connection attempts originating from the attacker machine:
 
-![image.png](attachment:9c285f02-94c7-44d9-b580-4c37619653d1:image.png)
+> Evidence gap: original attachment is not available in this repository.
 
 ## Observed Indicators
 
@@ -49,7 +53,7 @@ System logs from the Ubuntu agent revealed multiple suspicious connection attemp
 
 The activity observed corresponds to a network reconnaissance scan.
 
-While Wazuh does not natively detect port scans as a specific alert, it provides strong indicators through:
+While no dedicated port-scan alert was observed in this configuration, it provides strong indicators through:
 
 - SSH anomalies
 - Repeated failed authentication attempts
@@ -71,3 +75,6 @@ These artifacts allow analysts to infer scanning behavior at the host level.
 ## Conclusion
 
 The lab demonstrates how host-based monitoring solutions like Wazuh can detect indirect indicators of network scanning activity, even without dedicated network traffic analysis.
+
+
+[Back to SOC overview](../../README.md)

@@ -11,7 +11,7 @@ My current focus is entry-level SOC, Blue Team, and infrastructure security role
 | Project | Focus | Documentation |
 | --- | --- | --- |
 | [Enterprise Network Security Infrastructure](Projects/Enterprise-Network-Security/README.md) | OPNsense, GNS3, VLANs, VPN, IDS/IPS | Detailed case study; evidence images pending |
-| [Security Operations & Threat Detection](SOC-Lab/README.md) | Wazuh, SIEM, threat investigation, active response | Published labs |
+| [Security Operations & Threat Detection](SOC-Lab/README.md) | Wazuh, SIEM, threat investigation, active response | Detailed case studies and published labs |
 | [Enterprise Active Directory Security](Projects/Active-Directory-Security/README.md) | AD DS, PowerShell, Group Policy, Windows Server | Case study in preparation |
 | [Cybersecurity Risk Management Platform](Projects/Risk-Management-Platform/README.md) | Risk assessment, dashboards, GRC | Case study in preparation |
 | [Production Web Security & Hardening](Projects/Production-Web-Security/README.md) | Cloudflare, HTTPS, CSP, HSTS | Case study in preparation |
@@ -21,8 +21,8 @@ Documentation status refers to material published in this repository, not necess
 
 ## Security operations — published investigations
 
-- [Automated Threat Detection & Response](SOC-Lab/01-Featured-Lab-Automated-Detection-Response/README.md) — SSH brute-force detection and Wazuh Active Response.
-- [Threat Detection & Network Analysis](SOC-Lab/00-Featured-Lab-Threat-Detection-Network-Analysis/README.md) — Suricata IDS, Wireshark and SIEM analysis.
+- [Automated Threat Detection & Response](SOC-Lab/01-Featured-Lab-Automated-Detection-Response/CASE-STUDY.md) — SSH brute-force detection and Wazuh Active Response.
+- [Threat Detection & Network Analysis](SOC-Lab/00-Featured-Lab-Threat-Detection-Network-Analysis/CASE-STUDY.md) — Suricata IDS, Wireshark and SIEM analysis.
 - [Fundamental SOC investigations](SOC-Lab/README.md#investigation-labs) — Windows authentication, SSH, SMB, account investigation and network scanning.
 
 ## Technical capabilities
