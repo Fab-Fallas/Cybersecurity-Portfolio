@@ -4,7 +4,7 @@
 
 CompTIA Security+ certified cybersecurity student based in Costa Rica, with **one academic term remaining before completing my technical program in Cybersecurity**. I build hands-on security labs, design segmented infrastructure, investigate threats, and validate defensive controls.
 
-My current focus is entry-level SOC, Blue Team, and infrastructure security roles. This portfolio brings together academic projects, independent labs, and a real-world web security engagement.
+My current focus is entry-level SOC, Blue Team, and infrastructure security roles. This portfolio brings together academic projects, independent labs, and a real-world client web deployment and security hardening engagement.
 
 ## Selected projects
 
@@ -14,7 +14,7 @@ My current focus is entry-level SOC, Blue Team, and infrastructure security role
 | [Security Operations & Threat Detection](SOC-Lab/README.md) | Wazuh, SIEM, threat investigation, active response | Detailed case studies and published labs |
 | [Enterprise Active Directory Security](Projects/Active-Directory-Security/README.md) | AD DS, PowerShell, Group Policy, Windows Server | Documented foundation lab; enterprise case study in preparation |
 | [Cybersecurity Risk Management Platform](Projects/Risk-Management-Platform/README.md) | Risk assessment, dashboards, GRC | Detailed case study and runnable prototype |
-| [Production Web Security & Hardening](Projects/Production-Web-Security/README.md) | Cloudflare, HTTPS, CSP, HSTS | Case study in preparation |
+| [Production Web Security & Hardening](Projects/Production-Web-Security/README.md) | Cloudflare, HTTPS, CSP, HSTS | Production client engagement; detailed case study |
 | [Vulnerability Assessment & Remediation](Projects/Vulnerability-Assessment/README.md) | Authorized lab testing, vulnerability analysis, hardening | In progress |
 
 Documentation status refers to material published in this repository, not necessarily project completion.
@@ -24,6 +24,12 @@ Documentation status refers to material published in this repository, not necess
 - [Automated Threat Detection & Response](SOC-Lab/01-Featured-Lab-Automated-Detection-Response/CASE-STUDY.md) — SSH brute-force detection and Wazuh Active Response.
 - [Threat Detection & Network Analysis](SOC-Lab/00-Featured-Lab-Threat-Detection-Network-Analysis/CASE-STUDY.md) — Suricata IDS, Wireshark and SIEM analysis.
 - [Fundamental SOC investigations](SOC-Lab/README.md#investigation-labs) — Windows authentication, SSH, SMB, account investigation and network scanning.
+
+## Applied professional experience
+
+**Freelance Web Development & Security Hardening — Client Engagement (November 2026)**
+
+Delivered and hardened a commercial website on Cloudflare, applying secure transport, browser security policies, scoped application security checks and post-deployment functional validation. [Production security case study](Projects/Production-Web-Security/README.md). This was project-based client work, not an employment claim.
 
 ## Technical capabilities
 
