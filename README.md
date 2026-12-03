@@ -1,29 +1,38 @@
 # Fabian Fallas | Cybersecurity Portfolio
 
-**Security Operations · Network Defense · Infrastructure Security**
+**Security Operations | Network Defense | Infrastructure Security**
 
-CompTIA Security+ certified cybersecurity student based in Costa Rica, with **one academic term remaining before completing my technical program in Cybersecurity**. I build hands-on security labs, design segmented infrastructure, investigate threats, and validate defensive controls.
+Costa Rica · CompTIA Security+ · English B2+
 
-My current focus is entry-level SOC, Blue Team, and infrastructure security roles. This portfolio brings together academic projects, independent labs, and a real-world client web deployment and security hardening engagement.
+Cybersecurity student at Universidad Cenfotec, with **one academic term remaining before completing my technical program**. My portfolio brings together independent security labs, academic enterprise implementations and professional client work, with a focus on practical security controls, investigation and validation.
 
-## Selected projects
+Career focus: SOC Analyst, Junior Cybersecurity Analyst, IT Support and Network & Infrastructure Security.
 
-| Project | Focus | Documentation |
+## Professional client experience
+
+**Freelance Web Development & Security Hardening | November 2026**
+
+Delivered and hardened a commercial website for a U.S. business on Cloudflare. Verified HTTPS redirection, HSTS and enforced CSP during the engagement, with subsequent functional confirmation. This was project-based client work.
+
+[Read the production security case study](Projects/Production-Web-Security/README.md)
+
+## Featured technical projects
+
+| Case study | Practical outcomes | Documentation |
 | --- | --- | --- |
-| [Enterprise Network Security Infrastructure](Projects/Enterprise-Network-Security/README.md) | OPNsense, GNS3, VLANs, VPN, IDS/IPS | Detailed case study; evidence images pending |
-| [Security Operations & Threat Detection](SOC-Lab/README.md) | Wazuh, SIEM, threat investigation, active response | Detailed case studies and published labs |
-| [Enterprise Active Directory Security](Projects/Active-Directory-Security/README.md) | AD DS, PowerShell, Group Policy, Windows Server | Documented foundation lab; enterprise case study in preparation |
-| [Cybersecurity Risk Management Platform](Projects/Risk-Management-Platform/README.md) | Risk assessment, dashboards, GRC | Detailed case study and runnable prototype |
-| [Production Web Security & Hardening](Projects/Production-Web-Security/README.md) | Cloudflare, HTTPS, CSP, HSTS | Production client engagement; detailed case study |
-| [Vulnerability Assessment & Remediation](Projects/Vulnerability-Assessment/README.md) | Authorized lab testing, vulnerability analysis, hardening | Assessment documented; remediation verification pending |
+| [Security Operations & Threat Detection](SOC-Lab/README.md) | SIEM telemetry, custom SSH correlation, alert investigation and automated firewall containment | Two featured cases and five investigations |
+| [Enterprise Network Security](Projects/Enterprise-Network-Security/README.md) | Two OPNsense firewalls, segmented networks, WireGuard and Suricata IDS/IPS | Detailed case study; evidence images pending |
+| [Enterprise Active Directory & Security](Projects/Active-Directory-Security/README.md) | Domain controller, DNS, security groups and GPO; separate 50-user enterprise implementation reported | Foundation lab documented; enterprise evidence pending |
+| [InnovaTech Risk Control](Projects/Risk-Management-Platform/README.md) | Interactive risk register, 5 × 5 matrix and treatment planning for ten fictional scenarios | Case study and original prototype |
+| [Production Web Security & Hardening](Projects/Production-Web-Security/README.md) | Real client deployment and security validation | Historical production case study |
+| [Vulnerability Assessment & Remediation](Projects/Vulnerability-Assessment/README.md) | Controlled legacy Linux assessment and impact analysis | Assessment documented; remediation verification pending |
 
-Documentation status refers to material published in this repository, not necessarily project completion.
+## Security operations investigations
 
-## Security operations — published investigations
-
-- [Automated Threat Detection & Response](SOC-Lab/01-Featured-Lab-Automated-Detection-Response/CASE-STUDY.md) — SSH brute-force detection and Wazuh Active Response.
-- [Threat Detection & Network Analysis](SOC-Lab/00-Featured-Lab-Threat-Detection-Network-Analysis/CASE-STUDY.md) — Suricata IDS, Wireshark and SIEM analysis.
-- [Fundamental SOC investigations](SOC-Lab/README.md#investigation-labs) — Windows authentication, SSH, SMB, account investigation and network scanning.
+- [Automated Threat Detection & Response](SOC-Lab/01-Featured-Lab-Automated-Detection-Response/CASE-STUDY.md): custom rule and active response.
+- [Network Threat Detection & Investigation](SOC-Lab/00-Featured-Lab-Threat-Detection-Network-Analysis/CASE-STUDY.md): Suricata telemetry and Wazuh ingestion; advanced packet analysis pending.
+- [Fundamental SOC investigations](SOC-Lab/README.md#investigation-labs): Windows, SSH, SMB, suspected account compromise and network discovery.
+- [LetsDefend SOC Analyst learning path](SOC-Lab/LetsDefend/README.md): guided practical training, documented separately from independent labs.
 
 ## Complementary cybersecurity projects
 
@@ -37,38 +46,29 @@ Documentation status refers to material published in this repository, not necess
 
 [Complementary project overview](Projects/Complementary-Cybersecurity/README.md)
 
-## Applied professional experience
+## Technical competencies
 
-**Freelance Web Development & Security Hardening — Client Engagement (November 2026)**
-
-Delivered and hardened a commercial website on Cloudflare, applying secure transport, browser security policies, scoped application security checks and post-deployment functional validation. [Production security case study](Projects/Production-Web-Security/README.md). This was project-based client work, not an employment claim.
-
-## Technical capabilities
-
-| Domain | Technologies and practical experience |
+| Domain | Technologies and experience |
 | --- | --- |
 | Security operations | Wazuh, Splunk, log analysis, alert triage, MITRE ATT&CK |
 | Network defense | OPNsense, Suricata, Wireshark, VLANs, DMZ, WireGuard, TCP/IP |
-| Systems & identity | Windows Server 2022, Active Directory, Group Policy, DNS, DHCP, PowerShell |
+| Systems and identity | Windows Server 2022, Active Directory, Group Policy, DNS, DHCP, PowerShell |
 | Infrastructure | Linux, Windows 10/11, VMware, VirtualBox, GNS3 |
-| Web security | Cloudflare, HTTPS, HTTP security headers, CSP, HSTS |
-| Risk & incident response | Risk matrices, incident response planning, MITRE ATT&CK and D3FEND |
+| Web security | Cloudflare, HTTPS, CSP, HSTS, browser security headers |
+| Risk and response | Risk matrices, incident response planning, MITRE D3FEND |
 
-## Education & credentials
+## Education and credentials
 
-- Technical program in Cybersecurity — in progress; one academic term remaining.
 - CompTIA Security+.
+- Technical program in Cybersecurity, Universidad Cenfotec — one academic term remaining.
 - Google Cybersecurity Professional Certificate.
+- LetsDefend SOC Analyst learning path and badge.
 - IBM cybersecurity training.
-- [LetsDefend SOC Analyst learning path](SOC-Lab/LetsDefend/README.md) — SOC Analyst badge (guided practical training).
 - Cisco CCNA 1–3 coursework.
-- English: advanced (B2+); Spanish: native.
+- Spanish: native; English: advanced (B2+).
 
-## Portfolio approach
+## Documentation and ethics
 
-Each case study separates implemented controls, observed outcomes, and outstanding validation. Academic group projects identify my individual contribution. Security testing is limited to authorized or isolated environments. Public evidence is sanitized before publication.
-
-## Connect
+Case studies distinguish individual and team contributions, recorded observations, proposed controls and outstanding validation. Testing is restricted to authorized environments. Private reports, credentials and sensitive client information are excluded from public documentation. See the [case study standard](docs/CASE-STUDY-STANDARD.md).
 
 [GitHub profile](https://github.com/Fab-Fallas)
-
