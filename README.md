@@ -10,7 +10,7 @@ My current focus is entry-level SOC, Blue Team, and infrastructure security role
 
 | Project | Focus | Documentation |
 | --- | --- | --- |
-| [Enterprise Network Security Infrastructure](Projects/Enterprise-Network-Security/README.md) | OPNsense, GNS3, VLANs, VPN, IDS/IPS | Case study in preparation |
+| [Enterprise Network Security Infrastructure](Projects/Enterprise-Network-Security/README.md) | OPNsense, GNS3, VLANs, VPN, IDS/IPS | Detailed case study; evidence images pending |
 | [Security Operations & Threat Detection](SOC-Lab/README.md) | Wazuh, SIEM, threat investigation, active response | Published labs |
 | [Enterprise Active Directory Security](Projects/Active-Directory-Security/README.md) | AD DS, PowerShell, Group Policy, Windows Server | Case study in preparation |
 | [Cybersecurity Risk Management Platform](Projects/Risk-Management-Platform/README.md) | Risk assessment, dashboards, GRC | Case study in preparation |
