@@ -25,6 +25,18 @@ Documentation status refers to material published in this repository, not necess
 - [Threat Detection & Network Analysis](SOC-Lab/00-Featured-Lab-Threat-Detection-Network-Analysis/CASE-STUDY.md) — Suricata IDS, Wireshark and SIEM analysis.
 - [Fundamental SOC investigations](SOC-Lab/README.md#investigation-labs) — Windows authentication, SSH, SMB, account investigation and network scanning.
 
+## Complementary cybersecurity projects
+
+| Project | Focus | Evidence status |
+| --- | --- | --- |
+| [MapleTech — ATT&CK and D3FEND](Projects/Complementary-Cybersecurity/mapletech.md) | Threat hypotheses, defensive mapping and IoT incident response | Academic analysis documented |
+| [Clinic ransomware response](Projects/Complementary-Cybersecurity/clinic-incident-response.md) | Incident response plan, business continuity and coverage gaps | Academic analysis documented |
+| [Brisa del Pacífico — Risk governance](Projects/Complementary-Cybersecurity/brisa-risk-governance.md) | Risk committee, control prioritization, budget and KRIs | Academic exercise documented |
+| [VoIP infrastructure and security](Projects/Complementary-Cybersecurity/voip-security.md) | Issabel, Asterisk and internal PJSIP communications | Historical implementation summary |
+| [Additional research and audit topics](Projects/Complementary-Cybersecurity/research-and-audit.md) | Equifax monitoring and FrescoMarket compliance | Completed reports pending retrieval |
+
+[Complementary project overview](Projects/Complementary-Cybersecurity/README.md)
+
 ## Applied professional experience
 
 **Freelance Web Development & Security Hardening — Client Engagement (November 2026)**
