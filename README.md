@@ -1,62 +1,55 @@
-# 🛡️ Cybersecurity Portfolio
+# Fabian Fallas | Cybersecurity Portfolio
 
-This repository showcases hands-on cybersecurity labs focused on SOC (Security Operations Center) operations, including real-world attack simulation, detection, and analysis using Wazuh SIEM.
+**Security Operations · Network Defense · Infrastructure Security**
 
-## 🔍 Focus Areas
+CompTIA Security+ certified cybersecurity student based in Costa Rica, with **one academic term remaining before completing my technical program in Cybersecurity**. I build hands-on security labs, design segmented infrastructure, investigate threats, and validate defensive controls.
 
-- Security Monitoring
-- Threat Detection
-- Log Analysis
-- SIEM (Wazuh)
-- MITRE ATT&CK Mapping
-  
-## 🧠 Skills Demonstrated
+My current focus is entry-level SOC, Blue Team, and infrastructure security roles. This portfolio brings together academic projects, independent labs, and a real-world web security engagement.
 
-- Log analysis (Windows & Linux)
-- SIEM monitoring (Wazuh)
-- Attack detection and investigation
-- Network-based attack analysis
-- MITRE ATT&CK mapping
-- Incident documentation
+## Selected projects
 
-# ⭐ Featured SOC Projects
+| Project | Focus | Documentation |
+| --- | --- | --- |
+| [Enterprise Network Security Infrastructure](Projects/Enterprise-Network-Security/README.md) | OPNsense, GNS3, VLANs, VPN, IDS/IPS | Case study in preparation |
+| [Security Operations & Threat Detection](SOC-Lab/README.md) | Wazuh, SIEM, threat investigation, active response | Published labs |
+| [Enterprise Active Directory Security](Projects/Active-Directory-Security/README.md) | AD DS, PowerShell, Group Policy, Windows Server | Case study in preparation |
+| [Cybersecurity Risk Management Platform](Projects/Risk-Management-Platform/README.md) | Risk assessment, dashboards, GRC | Case study in preparation |
+| [Production Web Security & Hardening](Projects/Production-Web-Security/README.md) | Cloudflare, HTTPS, CSP, HSTS | Case study in preparation |
+| [Vulnerability Assessment & Remediation](Projects/Vulnerability-Assessment/README.md) | Authorized lab testing, vulnerability analysis, hardening | In progress |
 
-## [Automated Threat Detection & Response Lab](SOC-Lab/01-Featured-Lab-Automated-Detection-Response)
+Documentation status refers to material published in this repository, not necessarily project completion.
 
-SOC-focused cybersecurity lab simulating SSH brute-force attacks with real-time threat detection, alert correlation, and automated attacker blocking using Wazuh Active Response.
+## Security operations — published investigations
 
----
+- [Automated Threat Detection & Response](SOC-Lab/01-Featured-Lab-Automated-Detection-Response/README.md) — SSH brute-force detection and Wazuh Active Response.
+- [Threat Detection & Network Analysis](SOC-Lab/00-Featured-Lab-Threat-Detection-Network-Analysis/README.md) — Suricata IDS, Wireshark and SIEM analysis.
+- [Fundamental SOC investigations](SOC-Lab/README.md#investigation-labs) — Windows authentication, SSH, SMB, account investigation and network scanning.
 
-**Technologies:** Wazuh SIEM, Kali Linux, Hydra, Linux, MITRE ATT&CK
+## Technical capabilities
 
----
+| Domain | Technologies and practical experience |
+| --- | --- |
+| Security operations | Wazuh, Splunk, log analysis, alert triage, MITRE ATT&CK |
+| Network defense | OPNsense, Suricata, Wireshark, VLANs, DMZ, WireGuard, TCP/IP |
+| Systems & identity | Windows Server 2022, Active Directory, Group Policy, DNS, DHCP, PowerShell |
+| Infrastructure | Linux, Windows 10/11, VMware, VirtualBox, GNS3 |
+| Web security | Cloudflare, HTTPS, HTTP security headers, CSP, HSTS |
+| Risk & incident response | Risk matrices, incident response planning, MITRE ATT&CK and D3FEND |
 
-## [Threat Detection & Network Analysis Lab](SOC-Lab/00-Featured-Lab-Threat-Detection-Network-Analysis)
+## Education & credentials
 
-Enterprise-style threat detection lab integrating Suricata IDS, Wireshark packet analysis, and Wazuh SIEM to investigate suspicious traffic, network scans, and malicious activity across monitored systems.
+- Technical program in Cybersecurity — in progress; one academic term remaining.
+- CompTIA Security+.
+- Google Cybersecurity Professional Certificate.
+- IBM cybersecurity training.
+- Cisco CCNA 1–3 coursework.
+- English: advanced (B2+); Spanish: native.
 
----
+## Portfolio approach
 
-**Technologies:** Suricata IDS, Wireshark, Wazuh SIEM, Nmap, Kali Linux, MITRE ATT&CK
+Each case study separates implemented controls, observed outcomes, and outstanding validation. Academic group projects identify my individual contribution. Security testing is limited to authorized or isolated environments. Public evidence is sanitized before publication.
 
----
+## Connect
 
-## 🔎 SOC Investigation Labs
+[GitHub profile](https://github.com/Fab-Fallas)
 
-This lab environment simulates real-world attack scenarios using a segmented virtual network and monitored endpoints.
-
-### 📁 Labs
-
-- [Lab 01 – Windows Failed Logon Detection](SOC-Lab/Lab-01-Windows-Failed-Logon)
-- [Lab 02 – SSH Brute Force Detection](SOC-Lab/Lab-02-SSH-Brute-Force)
-- [Lab 03 – Windows Brute Force Detection (SMB)](SOC-Lab/Lab-03-Windows-Brute-Force)
-- [Lab 04 – Compromised Account Investigation False Positive Analysis](SOC-Lab/Lab-04-Compromised-Account-Investigation)
-- [Lab 05 – Network Scan Detection - Nmap](SOC-Lab/Lab-05-Network-Scan-Detection-(Nmap))
-
----
-
-## 🚀 Objective
-
-To develop practical, real-world SOC analyst skills through hands-on detection and analysis of simulated cyberattacks.
-
----
