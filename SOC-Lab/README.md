@@ -35,6 +35,10 @@ Logical telemetry and response paths; all test traffic targets authorized virtua
 | [04 — Suspected Account Compromise](Fundamental-Detection-Labs/Lab-04-Compromised-Account-Investigation/README.md) | Service logon context; compromise not substantiated |
 | [05 — Network Scan Investigation](Fundamental-Detection-Labs/Lab-05-Network-Scan-Detection-%28Nmap%29/README.md) | Indirect host telemetry; visibility limitations |
 
+## Guided SOC training
+
+[LetsDefend — SOC Analyst learning path](LetsDefend/README.md) complements the independent lab with structured SOC practice. Training credentials and independently built case studies are documented separately.
+
 ## Analyst resources
 
 - [Investigation workflow and triage methodology](analyst-workflow.md)

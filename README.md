@@ -42,6 +42,7 @@ Documentation status refers to material published in this repository, not necess
 - CompTIA Security+.
 - Google Cybersecurity Professional Certificate.
 - IBM cybersecurity training.
+- [LetsDefend SOC Analyst learning path](SOC-Lab/LetsDefend/README.md) — SOC Analyst badge (guided practical training).
 - Cisco CCNA 1–3 coursework.
 - English: advanced (B2+); Spanish: native.
 
