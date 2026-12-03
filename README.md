@@ -12,7 +12,7 @@ My current focus is entry-level SOC, Blue Team, and infrastructure security role
 | --- | --- | --- |
 | [Enterprise Network Security Infrastructure](Projects/Enterprise-Network-Security/README.md) | OPNsense, GNS3, VLANs, VPN, IDS/IPS | Detailed case study; evidence images pending |
 | [Security Operations & Threat Detection](SOC-Lab/README.md) | Wazuh, SIEM, threat investigation, active response | Detailed case studies and published labs |
-| [Enterprise Active Directory Security](Projects/Active-Directory-Security/README.md) | AD DS, PowerShell, Group Policy, Windows Server | Case study in preparation |
+| [Enterprise Active Directory Security](Projects/Active-Directory-Security/README.md) | AD DS, PowerShell, Group Policy, Windows Server | Documented foundation lab; enterprise case study in preparation |
 | [Cybersecurity Risk Management Platform](Projects/Risk-Management-Platform/README.md) | Risk assessment, dashboards, GRC | Case study in preparation |
 | [Production Web Security & Hardening](Projects/Production-Web-Security/README.md) | Cloudflare, HTTPS, CSP, HSTS | Case study in preparation |
 | [Vulnerability Assessment & Remediation](Projects/Vulnerability-Assessment/README.md) | Authorized lab testing, vulnerability analysis, hardening | In progress |
