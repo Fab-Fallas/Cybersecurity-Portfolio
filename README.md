@@ -15,7 +15,7 @@ My current focus is entry-level SOC, Blue Team, and infrastructure security role
 | [Enterprise Active Directory Security](Projects/Active-Directory-Security/README.md) | AD DS, PowerShell, Group Policy, Windows Server | Documented foundation lab; enterprise case study in preparation |
 | [Cybersecurity Risk Management Platform](Projects/Risk-Management-Platform/README.md) | Risk assessment, dashboards, GRC | Detailed case study and runnable prototype |
 | [Production Web Security & Hardening](Projects/Production-Web-Security/README.md) | Cloudflare, HTTPS, CSP, HSTS | Production client engagement; detailed case study |
-| [Vulnerability Assessment & Remediation](Projects/Vulnerability-Assessment/README.md) | Authorized lab testing, vulnerability analysis, hardening | In progress |
+| [Vulnerability Assessment & Remediation](Projects/Vulnerability-Assessment/README.md) | Authorized lab testing, vulnerability analysis, hardening | Assessment documented; remediation verification pending |
 
 Documentation status refers to material published in this repository, not necessarily project completion.
 
