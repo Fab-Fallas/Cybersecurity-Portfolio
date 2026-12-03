@@ -8,6 +8,8 @@ Cybersecurity student at Universidad Cenfotec, with **one academic term remainin
 
 Career focus: SOC Analyst, Junior Cybersecurity Analyst, IT Support and Network & Infrastructure Security.
 
+[Professional website — V3.0 source](docs/index.html) · [Deployment instructions](docs/WEBSITE-DEPLOYMENT.md)
+
 ## Professional client experience
 
 **Freelance Web Development & Security Hardening | November 2026**
