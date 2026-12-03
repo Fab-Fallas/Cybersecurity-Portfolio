@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11283d">
+  <meta name="description" content="InnovaTech Risk Control: registro, evaluación y seguimiento de riesgos de seguridad de la información del SGSI.">
+  <title>InnovaTech · Risk Control V3 | SGSI</title>
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%2310283D%22%2F%3E%3Cpath%20d%3D%22M32%205%2055%2018v28L32%2059%209%2046V18L32%205Z%22%20stroke%3D%22%238AEBC9%22%20stroke-width%3D%223%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M32%2016%2046%2024v16l-14%208-14-8V24l14-8Z%22%20stroke%3D%22%2363B4EF%22%20stroke-width%3D%222%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%227%22%20fill%3D%22%238AEBC9%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%2310283D%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
+  <style>
+:root{--navy:#11283d;--navy-deep:#0e2234;--navy-mid:#1d3b5b;--navy-soft:#2b4765;--teal:#2a967c;--teal-dark:#22785f;--teal-light:#e7f5ee;--ink:#1c2d3a;--muted:#71808e;--line:#e5e9ed;--bg:#f6f8fa;--paper:#fff;--low:#81ba70;--medium:#ffca43;--high:#f8893c;--critical:#e84d40;--shadow:0 8px 32px rgba(20,41,55,.045);--r:15px;font-synthesis:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.5}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #81c6af;outline-offset:2px}.hidden{display:none!important}.app-shell{min-height:100vh;display:flex}.sidebar{background:var(--navy);color:#ccd9e5;width:260px;flex:0 0 260px;padding:30px 17px 24px;display:flex;flex-direction:column;position:sticky;top:0;min-height:100vh;max-height:100vh;overflow-y:auto;z-index:25}.brand{display:flex;gap:11px;align-items:center;margin:0 6px 43px;text-decoration:none}.brand-mark{width:41px;height:41px;border-radius:11px;background:#3aa68b;color:#fff;display:grid;place-items:center;font-weight:850;font-size:16px;position:relative;letter-spacing:-1px}.brand-spark{position:absolute;top:5px;right:5px;border:2px solid #bcf5df;border-radius:50%;width:6px;height:6px}.brand-text{display:flex;flex-direction:column;line-height:1.3}.brand-text strong{color:white;letter-spacing:1.1px;font-size:15px}.brand-text small{font-size:10px;letter-spacing:1.15px;color:#acc4d3;margin-top:4px}.brand-dot{color:#65b69c;font-size:8px}.nav-group-label{font-size:10px;font-weight:760;letter-spacing:1.45px;color:#6f93ac;margin:0 16px 12px}.space-label{margin-top:37px}.nav{display:flex;flex-direction:column;gap:5px}.nav-item{appearance:none;background:transparent;border:0;border-radius:9px;color:#aebfd0;display:flex;align-items:center;gap:13px;text-align:left;padding:13px 15px;font-weight:580;width:100%;transition:background .16s,color .16s}.nav-item:hover,.nav-item.active{color:#fff;background:#27445f}.nav-item.active{box-shadow:inset 3px 0 0 #55c6a2}.nav-icon{width:19px;height:19px;display:flex;flex:none}.nav-count{margin-left:auto;background:#355770;border-radius:6px;color:#dde9f1;font-size:11px;padding:1px 7px}.sidebar-bottom{margin-top:auto;padding-top:40px}.sidebar-status{padding:13px;border-radius:12px;border:1px solid #36516a;background:#1b354b;display:flex;align-items:flex-start;gap:9px}.status-dot,.save-dot{flex:none;background:#5dd19d;width:8px;height:8px;border-radius:50%;margin-top:6px;box-shadow:0 0 0 3px #5dd19d20}.sidebar-status div{display:flex;flex-direction:column}.sidebar-status strong{color:#eef7f8;font-size:12px}.sidebar-status small{color:#8aa9bd;font-size:11px;margin-top:4px;line-height:1.4}.sidebar-footer{color:#6e8da3;margin:21px 9px 0;font-size:11px;line-height:1.8}.workspace{min-width:0;flex:1;display:flex;flex-direction:column}.topbar{height:78px;background:#fff;border-bottom:1px solid var(--line);padding:0 36px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:15}.breadcrumb-wrap,.topbar-actions{display:flex;align-items:center;gap:13px}.breadcrumb{color:#8795a3;font-size:12px;font-weight:650}.breadcrumb.current{color:#294354}.chevron{color:#c5cdd2}.save-status{font-size:12px;color:#697d8c;display:flex;align-items:center;gap:8px;margin-right:4px}.save-dot{width:7px;height:7px;margin-top:0;background:#3cbb8b}.button{border-radius:9px;padding:10px 15px;font-weight:670;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;min-height:39px;white-space:nowrap;transition:transform .12s,box-shadow .12s}.button:hover{transform:translateY(-1px)}.button svg{width:16px;height:16px}.button-primary{background:var(--teal);color:#fff;box-shadow:0 3px 9px #2a967c25}.button-primary:hover{background:#238469}.button-secondary{background:white;border-color:#dce3e8;color:#3a5467}.button-soft{background:#e8f5ef;color:#287c60}.button-ghost{background:transparent;color:#446073;border:1px solid transparent}.button-danger{background:#fff1ef;color:#b83c32;border:1px solid #f7d9d4}.icon-button{display:inline-grid;place-items:center;border:1px solid #e2e8eb;border-radius:9px;background:#fff;width:38px;height:38px;color:#436174}.icon-button svg{width:17px;height:17px}.icon-button:hover{background:#f1f5f6}.mobile-menu{display:none}.dropdown-wrap{position:relative}.dropdown{position:absolute;right:0;top:calc(100% + 8px);min-width:232px;background:#fff;border:1px solid #e5ebef;border-radius:12px;box-shadow:0 12px 40px #1b364524;padding:8px;z-index:18}.dropdown button{width:100%;text-align:left;padding:11px;border:0;background:none;color:#36546a;border-radius:8px;font-size:12px}.dropdown button:hover{background:#f1f7f5}.page-container{max-width:1480px;margin:0 auto;width:100%;padding:33px 36px 45px;flex:1}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:26px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--teal);text-transform:uppercase;margin-bottom:9px}.page-head h1{font-size:29px;line-height:1.15;letter-spacing:-.8px;margin:0 0 10px;font-weight:800;color:#1e3443}.page-sub{font-size:13px;color:#748490;margin:0;max-width:800px;line-height:1.65}.page-actions{display:flex;gap:10px;align-items:center}.card{background:var(--paper);border:1px solid #e8edf0;border-radius:var(--r);box-shadow:var(--shadow)}.cards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:22px}.metric-card{padding:19px 21px 18px;min-height:142px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.metric-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:650;color:#748490}.metric-icon{width:33px;height:33px;display:grid;place-items:center;border-radius:9px;background:#edf6f3;color:#32886e}.metric-icon svg{width:17px;height:17px}.metric-value{font-size:35px;font-weight:820;line-height:1;letter-spacing:-1px;margin:9px 0 3px}.metric-note{font-size:11px;color:#8a9aa4}.metric-trend{font-size:11px;color:#2c9a73;font-weight:650}.metric-critical .metric-icon{color:#d3574e;background:#fff0ee}.metric-high .metric-icon{color:#ce7a35;background:#fff3e9}.content-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(295px,.85fr);gap:20px;margin-bottom:21px}.section-card{padding:21px 23px}.card-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.card-title-group h2{font-size:15px;letter-spacing:-.1px;margin:0 0 3px;font-weight:780}.card-title-group p{font-size:11px;color:#8d99a3;margin:0}.text-link{font-weight:730;color:#238c71;font-size:11px;border:0;background:none;padding:5px}.text-link:hover{text-decoration:underline}.distribution{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}.distribution-number{font-size:23px;font-weight:760;line-height:1.25;display:block}.distribution-label{font-size:11px;color:#8798a4}.distribution-count{display:flex;flex-direction:column;gap:4px}.stacked-bar{display:flex;height:13px;border-radius:20px;overflow:hidden;background:#edf2f3}.stacked-bar span{height:100%;transition:width .2s}.legend{display:flex;flex-wrap:wrap;gap:15px 18px;margin-top:15px}.legend-i{display:flex;align-items:center;gap:6px;color:#70818d;font-size:11px}.legend-swatch{width:10px;height:10px;border-radius:3px}.risk-priority-item{display:flex;align-items:center;gap:13px;border-bottom:1px solid #edf1f3;padding:12px 0}.risk-priority-item:last-child{border-bottom:0}.priority-index{height:34px;width:34px;flex:none;border-radius:9px;background:#eff4f6;display:grid;place-items:center;font-size:11px;color:#5b7384;font-weight:750}.priority-text{min-width:0;flex:1}.priority-text strong{font-weight:720;font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.priority-text small{color:#83919d;font-size:11px;display:block;margin-top:3px}.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:7px;font-size:11px;font-weight:750;line-height:1.1;white-space:nowrap}.pill-low{background:#e5f2df;color:#4a7f3c}.pill-medium{background:#fff3cf;color:#95751d}.pill-high{background:#ffebdc;color:#ae5b23}.pill-critical{background:#ffe1dd;color:#c03b32}.pill-neutral{background:#eef3f5;color:#587283}.pill-blue{background:#eaf0fc;color:#45668e}.empty{padding:38px 15px;text-align:center;color:#91a0aa}.empty strong{color:#416174}.note-banner{background:#f1f7f6;border:1px solid #dbece7;border-radius:11px;padding:14px 16px;display:flex;align-items:flex-start;gap:11px;color:#557267;font-size:12px;line-height:1.6;margin:20px 0}.note-banner svg{flex:none;width:18px;height:18px;color:#379275}.note-banner strong{color:#23644f}.note-warning{background:#fff8ec;border-color:#f6e4ba;color:#876b42}.note-warning svg,.note-warning strong{color:#a67b24}.data-card{padding:0;overflow:hidden}.data-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:18px 19px;border-bottom:1px solid var(--line)}.search-box{display:flex;align-items:center;gap:10px;flex:1;min-width:200px;max-width:360px;background:#f7f9fa;border:1px solid #e4ebee;padding:0 12px;border-radius:9px;height:39px;color:#8b9ba5}.search-box:focus-within{border-color:#8bbdad}.search-box svg{width:16px;height:16px}.search-box input{background:transparent;border:0;outline:none;width:100%;font-size:12px;color:var(--ink)}.select-filter{border:1px solid #dfe7eb;background:white;border-radius:9px;color:#506879;padding:0 31px 0 12px;min-height:39px;font-size:12px;max-width:210px}.table-scroll{overflow-x:auto;max-width:100%}.data-table{width:100%;border-collapse:collapse;min-width:1000px}.data-table thead th{text-align:left;padding:13px 16px;font-size:10px;text-transform:uppercase;letter-spacing:.75px;color:#8b99a4;background:#fbfcfd;font-weight:780;white-space:nowrap;border-bottom:1px solid #e8edf0}.data-table tbody td{padding:15px 16px;font-size:12px;border-bottom:1px solid #eef1f3;vertical-align:middle}.data-table tbody tr:hover{background:#fcfdfd}.data-table tbody tr:last-child td{border-bottom:0}.id-cell{font-weight:760;color:#2c8675;white-space:nowrap}.primary-cell strong{font-size:12px;display:block;font-weight:700;margin-bottom:3px;max-width:255px}.primary-cell span{font-size:11px;color:#8b99a5;display:block;max-width:225px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.numeric{font-variant-numeric:tabular-nums}.table-actions{display:flex;gap:4px;justify-content:flex-end}.table-actions .icon-button{height:31px;width:31px;border-color:transparent;background:none}.table-actions .icon-button:hover{background:#f0f5f5}.table-actions .delete:hover{color:#d55343;background:#fff0ee}.table-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #edf1f3;padding:14px 19px;color:#8d9ba5;font-size:11px;gap:8px}.table-footer strong{color:#526875}.matrix-outer{display:flex;flex-direction:column;gap:12px}.matrix-frame{padding:18px 22px 22px;background:#fff;border-radius:13px;border:1px solid #e8edf0}.matrix-label{text-align:center;font-size:11px;color:#53697e;font-weight:790;letter-spacing:1px;margin:0 0 11px;padding-left:105px}.matrix-grid{display:grid;grid-template-columns:100px repeat(5,minmax(60px,1fr));grid-template-rows:47px repeat(5,minmax(65px,1fr));gap:4px}.matrix-head,.matrix-axis{background:#203e5d;color:#fff;border-radius:7px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3;font-size:16px;font-weight:800}.matrix-head small,.matrix-axis small{font-size:10px;font-weight:580;margin-top:3px}.matrix-corner{background:none;color:#546d81;align-items:flex-end;font-weight:750;font-size:10px;letter-spacing:.6px;padding-right:10px}.matrix-cell{border:0;border-radius:7px;min-height:65px;padding:5px;display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap;align-content:center;transition:filter .15s}.matrix-cell:hover{filter:brightness(.96)}.matrix-low{background:#81ba70}.matrix-medium{background:#ffca43}.matrix-high{background:#f8893c}.matrix-critical{background:#e84d40}.risk-tag{font-weight:780;color:#fff;background:#203d5550;padding:4px 5px;border:1px solid #ffffff50;border-radius:5px;font-size:10px;white-space:nowrap;cursor:pointer}.matrix-medium .risk-tag{color:#513c16;background:#ffffff80;border-color:#ffffffb0}.risk-tag:hover{transform:translateY(-1px)}.matrix-guide{font-size:11px;color:#8e9eaa;margin-top:11px;text-align:center}.segmented{display:inline-flex;border:1px solid #e0e7eb;background:#f4f7f8;padding:3px;border-radius:9px;gap:2px}.segmented button{border:0;background:transparent;border-radius:7px;padding:8px 12px;color:#718492;font-size:11px;font-weight:750;white-space:nowrap}.segmented button.active{background:white;color:#286d61;box-shadow:0 1px 4px #203d5515}.matrix-page-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.7fr);gap:20px}.matrix-summary-list{display:flex;flex-direction:column;gap:9px}.matrix-summary-item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f0f3f5;padding-bottom:9px;gap:10px;font-size:12px}.matrix-summary-item:last-child{border:0}.matrix-summary-item b{font-size:12px}.inline-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:6px}.treatment-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.treatment-card{padding:19px;display:flex;flex-direction:column;gap:12px}.treatment-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.treatment-title{font-weight:770;font-size:14px;line-height:1.35}.treatment-desc{color:#738593;font-size:12px;line-height:1.6;min-height:57px}.treatment-meta{border-top:1px solid #eff2f3;padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.meta-label{font-size:10px;color:#93a0aa;display:block;margin-bottom:4px}.meta-value{font-size:12px;color:#40586b;font-weight:630}.treatment-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.section-heading{font-size:17px;color:#263f50;margin:0 0 15px;letter-spacing:-.3px}.scale-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.scale-table{border-collapse:collapse;width:100%;font-size:12px}.scale-table th{text-align:left;background:#f7f9fa;font-size:11px;color:#688090;padding:11px;border-bottom:1px solid #e7edef}.scale-table td{padding:11px;border-bottom:1px solid #edf1f3;color:#415669}.scale-table tr:last-child td{border-bottom:0}.scale-number{font-weight:800;color:#276d60}.method-list{padding-left:19px;color:#637787;font-size:12px;line-height:1.85}.method-list strong{color:#345567}.example-formula{padding:19px;background:#f5f8f9;border:1px solid #e4edef;border-radius:11px;text-align:center;color:#214459;font-weight:750;letter-spacing:.2px}.modal-backdrop{position:fixed;inset:0;background:#0b2237a6;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}.modal{background:#fff;border-radius:18px;box-shadow:0 25px 80px #0a273d4a;width:min(880px,100%);max-height:min(94vh,1000px);display:flex;flex-direction:column;overflow:hidden}.modal-small{width:min(640px,100%)}.modal-head{padding:22px 26px 18px;border-bottom:1px solid #e8edef;display:flex;justify-content:space-between;align-items:flex-start;gap:13px}.modal-head h2{margin:0 0 4px;font-size:20px;letter-spacing:-.4px}.modal-head p{margin:0;color:#8b99a4;font-size:12px}.modal-body{padding:22px 26px;overflow-y:auto}.modal-actions{padding:16px 26px;border-top:1px solid #e9eef1;display:flex;justify-content:flex-end;gap:10px;background:#fff}.form-section{margin:0 0 23px;border:0;padding:0}.form-section legend{display:block;width:100%;font-size:13px;font-weight:790;color:#1e4055;margin-bottom:13px;padding:0 0 9px;border-bottom:1px solid #e7edef}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field.full{grid-column:1/-1}.field label{color:#4a6273;font-size:11px;font-weight:740}.field input,.field textarea,.field select{border:1px solid #dce5eb;border-radius:8px;padding:9px 11px;color:#2d4658;background:#fff;min-height:40px;font-size:12px;min-width:0;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:#65ac94;box-shadow:0 0 0 3px #67b49e1c}.field textarea{min-height:77px;resize:vertical}.field-help{font-size:10px;color:#93a0aa}.valuation-preview{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:12px 14px;background:#f6f9f9;border-radius:9px;border:1px solid #e6eeef;margin-top:13px;font-size:12px}.valuation-preview strong{font-size:17px;color:#284859}.detail-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:16px}.detail-hero h3{font-size:20px;margin:4px 0 4px;line-height:1.35}.detail-hero p{color:#8b9aa4;margin:0;font-size:12px}.details-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0 22px}.detail-box{background:#f7f9fa;padding:13px;border-radius:10px;min-width:0}.detail-box span{display:block;color:#91a0ab;font-size:11px;margin-bottom:5px}.detail-box strong{color:#3f586a;font-size:12px;overflow-wrap:anywhere}.detail-box.full{grid-column:1/-1}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:17px}.comparison-card{border:1px solid #e6ecef;padding:17px;border-radius:11px}.comparison-card small{font-size:11px;color:#8b99a4}.comparison-card strong{display:block;font-size:28px;color:#244254;margin:7px 0}.toast-root{position:fixed;bottom:22px;right:22px;z-index:80;display:grid;gap:10px}.toast{background:#17374c;color:#fff;box-shadow:0 15px 37px #13354a33;max-width:360px;border-radius:11px;padding:14px 18px;line-height:1.5;font-size:12px;animation:toast-in .2s ease-out}.toast.error{background:#a73634}.workspace-footer{padding:22px 36px;border-top:1px solid #e7ecf0;display:flex;justify-content:space-between;gap:20px;color:#99a5ae;font-size:11px;margin-top:auto}.mobile-backdrop{display:none}.kpi-inline{font-size:11px;color:#8b9ea8}.count-chip{border-radius:7px;background:#eaf5ef;color:#2d8065;font-size:10px;font-weight:750;padding:4px 7px}.mini-kpi-row{display:flex;justify-content:space-between;border-top:1px solid #eef1f3;padding:12px 0;color:#7c8c98;font-size:12px}.mini-kpi-row strong{color:#34546b}.button svg,.nav-icon svg,.icon-button svg,.note-banner svg,.search-box svg{stroke-width:1.8}.mobile-help{display:none}@keyframes toast-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1280px){.sidebar{width:234px;flex-basis:234px}.topbar{padding:0 23px}.page-container{padding:28px 23px 39px}.cards-grid{gap:12px}.content-grid{grid-template-columns:minmax(0,1fr) minmax(290px,.85fr)}.matrix-grid{grid-template-columns:80px repeat(5,minmax(45px,1fr))}.matrix-label{padding-left:85px}}
+@media(max-width:1050px){.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-grid,.matrix-page-grid{grid-template-columns:1fr}.treatment-list{grid-template-columns:1fr 1fr}.save-status{display:none}}
+@media(max-width:800px){.sidebar{position:fixed;inset:0 auto 0 0;width:255px;transform:translateX(-102%);transition:transform .2s;min-height:100vh}.sidebar.open{transform:translateX(0)}.mobile-backdrop.show{display:block;background:#0a1d2f9c;position:fixed;inset:0;z-index:23}.mobile-menu{display:inline-grid}.topbar{height:67px}.page-container{padding:24px 16px 36px}.topbar{padding:0 16px}.workspace-footer{padding:20px 16px}.page-head{flex-wrap:wrap}.page-head h1{font-size:25px}.mobile-help{display:block}}
+@media(max-width:580px){.cards-grid{gap:10px}.metric-card{padding:17px;min-height:136px}.metric-value{font-size:30px}.section-card{padding:17px}.matrix-frame{padding:12px 8px}.matrix-grid{grid-template-columns:55px repeat(5,minmax(40px,1fr));grid-template-rows:40px repeat(5,minmax(61px,1fr));gap:3px}.matrix-head{font-size:13px}.matrix-head small,.matrix-axis small{font-size:8px}.matrix-axis{font-size:13px}.matrix-corner{font-size:8px;letter-spacing:0;padding:0}.matrix-label{padding-left:60px;font-size:10px}.matrix-cell{min-height:61px;padding:3px}.risk-tag{font-size:8px;padding:3px 2px}.treatment-list,.scale-grid,.details-grid,.comparison{grid-template-columns:1fr}.detail-box.full{grid-column:auto}.treatment-meta{grid-template-columns:1fr 1fr}.distribution{gap:4px}.distribution-number{font-size:18px}.distribution-label{font-size:10px}.topbar-actions{gap:7px}.topbar .button{min-width:36px;padding:9px}.topbar .export-button>span:nth-child(2){display:none}.topbar #quickAdd>span:nth-child(2){display:none}.page-actions{width:100%}.modal-backdrop{padding:0;align-items:stretch}.modal{max-height:100dvh;height:100dvh;border-radius:0}.modal-head,.modal-body,.modal-actions{padding-left:17px;padding-right:17px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.workspace-footer span:last-child{display:none}.data-toolbar{gap:9px}.select-filter{flex:1;min-width:120px;max-width:none}.search-box{max-width:none;min-width:100%;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Evita que las tarjetas extensas expandan la cuadrícula en teléfonos. */
+.content-grid>*,.matrix-page-grid>*,.section-card,.risk-priority-item{min-width:0}
+@media(max-width:1050px){.content-grid,.matrix-page-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:580px){.priority-index{width:42px;min-width:42px;height:35px;font-size:10px;white-space:nowrap}.risk-priority-item{gap:8px}.priority-text{min-width:0;overflow:hidden}.priority-text strong,.priority-text small{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}}
+
+
+/* --- Futuristic dashboard home --- */
+.dashboard-future{position:relative}
+.dashboard-future:before{content:"";position:absolute;inset:0 36px auto 36px;height:420px;background:radial-gradient(circle at 15% 20%,rgba(51,219,171,.12),transparent 30%),radial-gradient(circle at 82% 18%,rgba(79,165,255,.14),transparent 26%),linear-gradient(180deg,#f5fbff 0%,rgba(245,251,255,0) 100%);pointer-events:none;z-index:0;border-radius:28px}
+.dashboard-future>*{position:relative;z-index:1}
+.future-hero{position:relative;overflow:hidden;margin-bottom:22px;border-radius:26px;padding:28px;border:1px solid #163046;background:linear-gradient(135deg,#081a2b 0%,#0f2a3f 34%,#123852 68%,#17486a 100%);box-shadow:0 24px 60px rgba(8,26,43,.28)}
+.future-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 96%,rgba(132,197,227,.09) 96%),linear-gradient(90deg,transparent 96%,rgba(132,197,227,.08) 96%);background-size:100% 42px,42px 100%;opacity:.75;pointer-events:none}
+.future-hero:after{content:"";position:absolute;right:-120px;top:-100px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(85,198,162,.22) 0%,rgba(85,198,162,.08) 34%,transparent 70%);filter:blur(8px);pointer-events:none}
+.future-hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(310px,.9fr);gap:22px;align-items:stretch}
+.command-label{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:999px;border:1px solid rgba(165,219,240,.18);background:rgba(255,255,255,.05);backdrop-filter:blur(10px);font-size:11px;font-weight:760;letter-spacing:1.35px;color:#8fe8c9;text-transform:uppercase}
+.command-dot{width:8px;height:8px;border-radius:50%;background:#66efbc;box-shadow:0 0 0 0 rgba(102,239,188,.55);animation:pulseGlow 2.2s infinite}
+@keyframes pulseGlow{0%{box-shadow:0 0 0 0 rgba(102,239,188,.48)}70%{box-shadow:0 0 0 12px rgba(102,239,188,0)}100%{box-shadow:0 0 0 0 rgba(102,239,188,0)}}
+.future-title{margin:16px 0 10px;font-size:39px;line-height:1.03;letter-spacing:-1.35px;font-weight:830;color:#f5fbff;max-width:680px}
+.future-copy{margin:0;max-width:740px;font-size:14px;line-height:1.72;color:#bdd7e8}
+.future-chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.future-chip{display:inline-flex;align-items:center;gap:9px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.055);border:1px solid rgba(184,219,236,.14);color:#eaf4fb;font-size:11px;font-weight:620}
+.future-chip strong{color:#8fe8c9;font-weight:800;font-size:12px}
+.future-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.future-actions .button-secondary{background:rgba(255,255,255,.08);border-color:rgba(207,228,239,.16);color:#e4eff7}
+.future-actions .button-secondary:hover{background:rgba(255,255,255,.12)}
+.future-button-glow{box-shadow:0 0 0 1px rgba(255,255,255,.05),0 8px 18px rgba(65,184,146,.18)}
+.future-side{display:flex;flex-direction:column;gap:16px}
+.orbit-card,.signal-card{position:relative;border-radius:22px;padding:18px;background:linear-gradient(180deg,rgba(9,23,35,.88),rgba(18,38,56,.8));border:1px solid rgba(189,222,238,.14);backdrop-filter:blur(8px);overflow:hidden}
+.orbit-card:before,.signal-card:before{content:"";position:absolute;inset:auto auto -40px -40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(77,196,158,.18),transparent 70%)}
+.orbit-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.orbit-eyebrow{font-size:10px;color:#7fcfb2;font-weight:760;letter-spacing:1.3px;text-transform:uppercase}
+.orbit-title{font-size:18px;color:#f5fbff;font-weight:760;letter-spacing:-.3px;margin:4px 0 0}
+.orbit-ring-wrap{display:flex;align-items:center;justify-content:center;padding:8px 0 16px}
+.orbit-ring{width:206px;height:206px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at center,#143751 0 28%,transparent 28%),conic-gradient(from -90deg,#e84d40 0 calc(var(--critical,0)*1%),#f8893c calc(var(--critical,0)*1%) calc(var(--high,0)*1%),#ffca43 calc(var(--high,0)*1%) calc(var(--medium,0)*1%),#81ba70 calc(var(--medium,0)*1%) calc(var(--low,0)*1%),rgba(255,255,255,.08) calc(var(--low,0)*1%) 100%);position:relative;box-shadow:inset 0 0 0 16px rgba(160,207,230,.08),0 0 0 1px rgba(188,221,236,.16)}
+.orbit-ring:before{content:"";position:absolute;inset:18px;border-radius:50%;border:1px solid rgba(213,236,248,.12)}
+.orbit-ring:after{content:"";position:absolute;inset:35px;border-radius:50%;border:1px dashed rgba(213,236,248,.12)}
+.orbit-center{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:98px;height:98px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#183b53 0%,#0c2235 65%,#0b1e2e 100%);box-shadow:inset 0 0 0 1px rgba(169,212,232,.12)}
+.orbit-center strong{font-size:40px;line-height:1;color:#f5fbff;letter-spacing:-1px}
+.orbit-center span{font-size:10px;color:#9fc2d8;letter-spacing:1.2px;text-transform:uppercase;font-weight:720}
+.orbit-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.orbit-legend-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(196,224,237,.1);color:#d7e7f1;font-size:12px}
+.orbit-legend-left{display:flex;align-items:center;gap:10px}.orbit-swatch{width:10px;height:10px;border-radius:999px;flex:none}.orbit-legend-item strong{color:#fff;font-size:15px}
+.signal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.signal-tile{padding:12px;border-radius:14px;border:1px solid rgba(196,224,237,.1);background:rgba(255,255,255,.04)}
+.signal-label{font-size:10px;font-weight:760;letter-spacing:1.15px;text-transform:uppercase;color:#96bdd2;margin-bottom:6px}
+.signal-value{font-size:24px;line-height:1;font-weight:820;color:#f7fbff;letter-spacing:-.8px}.signal-note{font-size:11px;color:#b5d1e1;margin-top:6px;line-height:1.45}
+.dashboard-section-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:20px;margin-bottom:21px}
+.command-card{position:relative;padding:22px;border-radius:22px;background:linear-gradient(180deg,#ffffff 0%,#f8fbfd 100%);border:1px solid #e7eef2;box-shadow:0 15px 40px rgba(17,40,61,.06);overflow:hidden}
+.command-card:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#3dd8a7,#54a6ff,#ffc95d,#ff7968)}
+.command-card.dark{background:linear-gradient(180deg,#0f2335 0%,#112a40 100%);border-color:#18344c;color:#eaf5fb}
+.command-card.dark .card-title-group h2,.command-card.dark .card-title-group p,.command-card.dark .page-sub{color:inherit}
+.command-card.dark .card-title-group h2{color:#f4fbff}.command-card.dark .card-title-group p,.command-card.dark .page-sub{color:#a8c6d8}
+.telemetry-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.telemetry-card{position:relative;padding:18px;border-radius:18px;border:1px solid #e4edf2;background:linear-gradient(180deg,#ffffff 0%,#f5f9fb 100%);overflow:hidden}.telemetry-card:after{content:"";position:absolute;right:-12px;bottom:-22px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,rgba(82,199,160,.18),transparent 70%)}
+.telemetry-label{font-size:11px;font-weight:760;letter-spacing:1.2px;text-transform:uppercase;color:#64849a}.telemetry-value{font-size:34px;line-height:1.02;font-weight:820;letter-spacing:-1px;color:#163247;margin:10px 0 4px}.telemetry-copy{font-size:11px;color:#7890a2;line-height:1.5}.telemetry-trace{margin-top:14px;height:6px;border-radius:999px;background:#eaf1f4;overflow:hidden}.telemetry-trace span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2fbf93,#6ed6a6)}
+.command-card.dark .distribution-label,.command-card.dark .legend-i,.command-card.dark .card-title-group p{color:#a8c6d8}
+.command-card.dark .stacked-bar{background:#23384a}
+.command-card.dark .text-link{color:#85e3bf}
+.priority-list-future{display:flex;flex-direction:column;gap:12px}
+.priority-item-future{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:12px;padding:14px 15px;border-radius:16px;background:#fff;border:1px solid #e4edf2;box-shadow:0 6px 18px rgba(17,40,61,.04)}
+.priority-badge{min-width:68px;padding:8px 10px;border-radius:12px;background:#edf7f3;color:#1d775e;font-weight:800;font-size:12px;text-align:center}
+.priority-main strong{display:block;font-size:13px;color:#193245;margin-bottom:3px}.priority-main small{display:block;font-size:11px;color:#738899;line-height:1.45}
+.priority-score{display:flex;flex-direction:column;align-items:flex-end}.priority-score strong{font-size:24px;line-height:1;color:#143449}.priority-score span{font-size:10px;color:#7890a2;letter-spacing:1.1px;text-transform:uppercase}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quick-tile{padding:14px;border-radius:16px;border:1px solid rgba(195,225,238,.12);background:rgba(255,255,255,.04)}
+.quick-tile strong{display:block;color:#fff;font-size:14px;margin-bottom:4px}.quick-tile p{margin:0;color:#a7c4d6;font-size:11px;line-height:1.55}
+.status-stream{display:flex;flex-direction:column;gap:10px}.stream-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:12px 14px;border-radius:15px;background:rgba(255,255,255,.045);border:1px solid rgba(196,224,237,.12)}
+.stream-row span{font-size:12px;color:#d9eaf3}.stream-bar{width:120px;height:8px;border-radius:999px;background:#22384b;overflow:hidden}.stream-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#63e0b3,#3c87f2)}.stream-value{font-size:12px;font-weight:760;color:#fff}
+.alert-feed{display:flex;flex-direction:column;gap:12px}.feed-item{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:#fff;border:1px solid #e6edf2}.feed-glow{width:12px;height:12px;border-radius:50%;margin-top:4px;box-shadow:0 0 0 6px rgba(82,199,160,.12)}.feed-glow.critical{background:var(--critical);box-shadow:0 0 0 6px rgba(232,77,64,.12)}.feed-glow.high{background:var(--high);box-shadow:0 0 0 6px rgba(248,137,60,.12)}.feed-glow.medium{background:var(--medium);box-shadow:0 0 0 6px rgba(255,202,67,.18)}.feed-text strong{display:block;font-size:13px;color:#173447;margin-bottom:4px}.feed-text p{margin:0;font-size:11px;color:#768d9d;line-height:1.58}.feed-meta{margin-top:7px;display:flex;gap:8px;flex-wrap:wrap}
+.future-note{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:18px;background:linear-gradient(90deg,#eff7ff 0%,#f4fffb 100%);border:1px solid #deebf4}.future-note strong{display:block;margin-bottom:3px;color:#173548}.future-note p{margin:0;font-size:12px;color:#60798d;line-height:1.6}
+@media (max-width:1200px){.future-hero-grid,.dashboard-section-grid,.content-grid{grid-template-columns:1fr}.telemetry-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-future:before{inset:0 18px auto 18px}}
+@media (max-width:820px){.future-title{font-size:30px}.orbit-ring{width:180px;height:180px}.telemetry-strip,.signal-grid,.quick-grid,.orbit-legend{grid-template-columns:1fr}.priority-item-future{grid-template-columns:1fr}.priority-score{align-items:flex-start}.stream-row{grid-template-columns:1fr}.future-actions{flex-direction:column;align-items:stretch}.future-actions .button{width:100%}.future-hero{padding:22px 18px}}
+
+
+/* --- Live dashboard enhancements --- */
+.topline-meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;padding:0;list-style:none}.topline-meta li{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid rgba(184,219,236,.14);color:#dbeaf2;font-size:11px;font-weight:620}.live-clock{display:inline-flex;align-items:center;gap:8px;color:#eff7fb;font-size:12px;font-weight:740;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.055);border:1px solid rgba(184,219,236,.14);margin-top:12px}.live-clock strong{font-size:13px;color:#8fe8c9}.mini-chart-card{padding:16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(195,225,238,.12)}.mini-chart-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.mini-chart-title strong{font-size:13px;color:#fff}.mini-chart-title span{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#9fc2d8}.sparkline{display:flex;align-items:flex-end;gap:7px;height:110px;padding:14px 10px 8px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid rgba(191,220,234,.08)}.sparkline .bar{flex:1;border-radius:10px 10px 4px 4px;position:relative;background:linear-gradient(180deg,#65e0b3,#3278ff);min-width:16px;animation:barRise .9s ease both}.sparkline .bar:nth-child(2){animation-delay:.05s}.sparkline .bar:nth-child(3){animation-delay:.1s}.sparkline .bar:nth-child(4){animation-delay:.15s}.sparkline .bar:nth-child(5){animation-delay:.2s}.sparkline .bar:nth-child(6){animation-delay:.25s}.sparkline .bar:nth-child(7){animation-delay:.3s}.sparkline .bar:after{content:attr(data-value);position:absolute;top:-21px;left:50%;transform:translateX(-50%);font-size:10px;color:#cbe1ee;font-weight:700}.sparkline .bar:before{content:attr(data-label);position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:9px;color:#8fb4c8;text-transform:uppercase;letter-spacing:1px}@keyframes barRise{from{height:0;opacity:.4}to{opacity:1}}.insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}.insight-card{padding:15px;border-radius:16px;background:#fff;border:1px solid #e4edf2;box-shadow:0 6px 18px rgba(17,40,61,.04)}.insight-card .k{font-size:10px;color:#6f8798;font-weight:780;letter-spacing:1.2px;text-transform:uppercase}.insight-card .v{display:block;font-size:28px;line-height:1.1;font-weight:820;color:#163247;margin:8px 0 5px}.insight-card p{margin:0;color:#728898;font-size:11px;line-height:1.55}.panel-wave{position:relative;overflow:hidden}.panel-wave:after{content:"";position:absolute;inset:auto -20% -70% -20%;height:180px;background:radial-gradient(ellipse at top,rgba(64,159,255,.08),transparent 55%),radial-gradient(ellipse at top right,rgba(61,216,167,.09),transparent 52%);pointer-events:none}.project-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:20px}.project-badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.project-badge{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:999px;background:#eef7ff;border:1px solid #dcecf8;color:#24455b;font-size:11px;font-weight:700}.timeline{display:flex;flex-direction:column;gap:12px}.timeline-item{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:flex-start}.timeline-dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(180deg,#38c39b,#1c7d62);margin-top:4px;box-shadow:0 0 0 6px rgba(56,195,155,.12)}.timeline-card{padding:14px 15px;border:1px solid #e5edf2;border-radius:16px;background:#fff}.timeline-card strong{display:block;color:#173447;margin-bottom:4px}.timeline-card p{margin:0;color:#728898;font-size:12px;line-height:1.6}.stat-bullets{display:flex;flex-direction:column;gap:10px}.stat-bullet{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border-radius:15px;background:#f6fbff;border:1px solid #e3edf4}.stat-bullet i{width:10px;height:10px;border-radius:50%;background:#32b489;display:block;flex:none;margin-top:5px}.stat-bullet strong{display:block;color:#173447;margin-bottom:3px}.stat-bullet p{margin:0;color:#6f8698;font-size:11px;line-height:1.55}.presentation-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.presentation-step{padding:16px;border-radius:16px;background:linear-gradient(180deg,#11283d,#173b59);border:1px solid #244560;color:#e8f4fb}.presentation-step small{display:block;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#90b4cb;margin-bottom:8px}.presentation-step strong{display:block;font-size:15px;margin-bottom:6px}.presentation-step p{margin:0;font-size:11px;color:#bdd4e2;line-height:1.55}.subtle-pulse{animation:subtlePulse 2.8s ease-in-out infinite}@keyframes subtlePulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(93,209,157,.18)}50%{transform:scale(1.02);box-shadow:0 0 0 10px rgba(93,209,157,0)}}
+@media (max-width:1200px){.project-grid,.presentation-steps,.insight-grid{grid-template-columns:1fr}.presentation-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.topline-meta,.project-badge-row{flex-direction:column;align-items:stretch}.presentation-steps{grid-template-columns:1fr}.insight-grid{grid-template-columns:1fr}}
+
+
+/* INNOVATECH · V3 / identidad y modo exposición */
+:root{--mint-neon:#88efcf;--azure:#65b9fb;--electric:#c4d9ff}
+.brand-mark-custom{width:46px;height:48px;display:flex;align-items:center;justify-content:center;flex:0 0 46px;filter:drop-shadow(0 0 11px rgba(106,228,194,.25))}
+.brand-glyph{width:46px;height:46px}.brand-text strong{font-weight:860;letter-spacing:1.3px}.brand-text small{font-size:9px}.brand-version{margin-top:5px;color:#6fa8bd;font-size:8px;font-weight:730;letter-spacing:1.12px}
+.sidebar{background:radial-gradient(circle at 12% 7%,rgba(72,188,161,.11),transparent 32%),linear-gradient(175deg,#0c2033,#112b42 58%,#0b2235)}
+.sidebar:before{content:"";position:absolute;left:0;top:0;width:2px;height:100%;background:linear-gradient(180deg,rgba(93,213,183,.65),transparent 40%,rgba(76,156,241,.3))}
+.sidebar-status{background:linear-gradient(135deg,rgba(58,181,148,.1),rgba(52,106,150,.11))}
+.future-hero{background:radial-gradient(circle at 8% 12%,rgba(70,170,221,.10),transparent 26%),linear-gradient(118deg,#081928 0%,#0e2b41 44%,#123d59 100%)}
+.future-title{font-weight:850;letter-spacing:-1.9px;line-height:1.055;max-width:560px}.future-title .accent{color:#8ceccf;text-shadow:0 0 35px rgba(132,244,207,.16)}
+.future-hero::before{opacity:.45;background-size:100% 43px,43px 100%}.future-hero::after{opacity:.75}
+.future-hero .command-label{letter-spacing:1.7px}.future-copy{max-width:580px;color:#bfdaec}
+.future-hero .future-chip{box-shadow:inset 0 1px 0 rgba(255,255,255,.065)}
+.mod-tag{font-size:9px;color:#74adbc;border:1px solid rgba(137,198,224,.16);padding:4px 6px;border-radius:6px;vertical-align:middle;margin-left:5px;white-space:nowrap;letter-spacing:.5px}
+.orbit-card{background:linear-gradient(170deg,rgba(6,23,34,.92),rgba(20,52,74,.8))}.orbit-ring{box-shadow:inset 0 0 0 15px rgba(160,207,230,.06),0 0 0 1px rgba(188,221,236,.16),0 0 34px rgba(75,195,176,.12)}
+.orbit-center strong{font-variant-numeric:tabular-nums}
+.command-card{border-radius:20px}.command-card.dark:before{opacity:.75}.telemetry-card{border-radius:16px}
+.chart-key{margin-top:26px;color:#9fc2d8;font-size:10px;line-height:1.6}
+.sparkline{height:150px;padding-top:14px;padding-bottom:14px;margin-bottom:6px;gap:7px}
+.sparkline .bar{flex:1;height:0;min-width:10px;max-height:100%;filter:saturate(.97);border-radius:7px 7px 3px 3px;box-shadow:0 0 8px rgba(96,198,175,.14)}
+.sparkline .bar::before{bottom:-24px;font-size:9px}.sparkline .bar::after{font-size:10px}
+.signal-card .signal-value{font-variant-numeric:tabular-nums}
+.priority-item-future{transition:transform .15s,box-shadow .15s}.priority-item-future:hover{transform:translateY(-1px);box-shadow:0 12px 25px rgba(17,40,61,.07)}
+.presentation-launch{border-color:#c7ddd9;background:#f6fffc}.presentation-launch:hover{border-color:#78cbb1;background:#e8fff5}
+.presentation-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(800px,calc(100vw - 36px));z-index:70;border-radius:18px;background:#091d30;border:1px solid rgba(128,211,204,.4);color:#eaf8f7;box-shadow:0 24px 65px rgba(3,21,35,.38);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.present-now{display:flex;align-items:center;gap:11px;min-width:0}.present-pulse{width:10px;height:10px;flex:none;border-radius:50%;background:#73efc5;box-shadow:0 0 0 4px rgba(115,239,197,.12)}.present-now span{display:flex;flex-direction:column;gap:2px;min-width:0}.present-now small{letter-spacing:1.2px;font-size:9px;color:#7bbfae;font-weight:850}.present-now strong{font-size:12px;color:#effbff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.present-actions{display:flex;gap:7px;align-items:center}.present-btn{border:1px solid rgba(166,218,233,.24);background:transparent;color:#d0e8f3;border-radius:10px;font-weight:730;padding:9px 12px;white-space:nowrap;font-size:11px}.present-btn:hover{background:#193b4e}.present-btn-primary{background:#3ba78e;border-color:transparent;color:white}.present-btn-primary:hover{background:#318c79}.present-btn:disabled{opacity:.4;cursor:not-allowed}.present-btn-exit{background:rgba(237,96,96,.1);border-color:rgba(237,96,96,.25);color:#ffbbb6}
+.presentation-active .workspace{padding-bottom:85px}.presentation-active .sidebar-status{border-color:#4dbda0}
+.future-title .accent-word{display:inline-block;color:#92efd1}
+.workspace-footer strong{font-weight:800;color:#35967b}
+@media(max-width:820px){.brand-mark-custom{flex-basis:46px}.presentation-launch .presentation-label{display:none}.presentation-launch{padding:9px;min-width:37px}.presentation-launch svg{margin:0}.presentation-bar{width:calc(100vw - 20px);bottom:9px;padding:10px;border-radius:15px}.present-now small{font-size:8px}.present-btn{padding:8px 10px}.future-title{font-size:34px;letter-spacing:-1.4px}.orbit-legend,.signal-grid,.telemetry-strip,.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.priority-item-future{grid-template-columns:1fr auto;gap:8px}.priority-main{grid-column:1 / -1;grid-row:2}.priority-item-future>div:last-child{grid-row:2;grid-column:2;align-self:center}.priority-score{grid-column:2;grid-row:1;align-items:end}.future-hero{padding:20px 17px}.topline-meta li{width:100%}}
+@media(max-width:480px){.presentation-bar{display:grid;grid-template-columns:1fr;gap:9px}.present-actions{justify-content:space-between}.present-btn{flex:1}.future-title{font-size:31px}.orbit-legend,.signal-grid,.telemetry-strip{gap:8px}.orbit-legend-item{padding:9px 7px;font-size:11px}.signal-tile{padding:10px}.signal-value{font-size:21px}.telemetry-card{padding:13px}.telemetry-value{font-size:28px}.priority-item-future{grid-template-columns:1fr auto}.priority-item-future>div:last-child{grid-row:3;grid-column:1 / -1;justify-content:space-between}.priority-score{grid-row:1}.present-now strong{font-size:11px}.mod-tag{display:none}}
+@media(prefers-reduced-motion:reduce){.presentation-bar,.future-hero,.command-card{animation:none!important}}
+
+
+/* Data-derived mini heatmap */
+.miniheat-wrap{margin-top:22px;padding:15px;border:1px solid rgba(171,221,238,.13);border-radius:16px;background:rgba(255,255,255,.04)}
+.miniheat-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.miniheat-top strong{font-size:12px;color:#f2fbff}.miniheat-top span{font-size:10px;color:#9dbfd2}
+.miniheat-grid{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr));grid-template-rows:24px repeat(5,34px);gap:5px;width:100%}
+.miniheat-label,.miniheat-head{display:grid;place-items:center;color:#9bbfd0;font-weight:760;font-size:10px}.miniheat-axis{color:#e6f4ff}
+.miniheat-cell{display:grid;place-items:center;background:color-mix(in srgb,var(--cell),#102a40 24%);border:1px solid color-mix(in srgb,var(--cell),#102a40 40%);border-radius:8px;transition:transform .14s,opacity .14s}.miniheat-cell:hover{transform:scale(1.05)}.miniheat-cell strong{color:#0b2334;font-size:12px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
+.miniheat-wrap p{font-size:10px;color:#9dbfd2;margin:13px 0 0;line-height:1.55}
+@media(max-width:480px){.miniheat-grid{grid-template-rows:20px repeat(5,32px);gap:4px;grid-template-columns:24px repeat(5,minmax(0,1fr))}.miniheat-cell{border-radius:5px}}
+
+
+@media(max-width:350px){.topbar{padding:0 9px;gap:6px}.breadcrumb-wrap{gap:5px;min-width:0;flex-shrink:1}.breadcrumb-wrap .breadcrumb:not(.current),.breadcrumb-wrap .chevron{display:none}.breadcrumb.current{font-size:10px;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.topbar-actions{gap:4px}.topbar .button{padding:8px;min-width:32px}.topbar .icon-button{width:34px;height:34px}}
+</style>
+</head>
+<body>
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Menú principal">
+      <a class="brand" href="#panel" data-nav="panel" aria-label="InnovaTech Risk Control - inicio">
+        <span class="brand-mark-custom"><svg class="brand-glyph" viewBox="0 0 60 60" fill="none" role="img" aria-label="Emblema de InnovaTech Risk Control">
+  <defs><linearGradient id="ig" x1="4" y1="9" x2="53" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#8AEBC9"/><stop offset="1" stop-color="#55A6FF"/></linearGradient></defs>
+  <path d="M30 3 52.5 15.5v25L30 54 7.5 40.5v-25L30 3Z" stroke="url(#ig)" stroke-width="2.9" stroke-linejoin="round"/>
+  <path d="M30 12 44 20v16L30 44 16 36V20l14-8Z" stroke="#A9DAF1" stroke-opacity=".46" stroke-width="1.8"/>
+  <circle cx="30" cy="30" r="7.3" stroke="#A9F4E0" stroke-width="2.6"/>
+  <circle cx="30" cy="30" r="2.6" fill="#8AEBC9"/>
+  <path d="M30 12v10.8M43.4 21.6l-7.6 4.1M16.6 37.9l7.6-4.4M30 37.3V44" stroke="#8AEBC9" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="30" cy="12" r="2.4" fill="#55A6FF"/><circle cx="43.4" cy="21.6" r="2.4" fill="#55A6FF"/><circle cx="16.6" cy="37.9" r="2.4" fill="#55A6FF"/>
+</svg></span>
+        <span class="brand-text"><strong>INNOVATECH</strong><small>RISK CONTROL <span class="brand-dot">●</span> SGSI</small><span class="brand-version">EDICIÓN V3.1 · CIB-10</span></span>
+      </a>
+      <div class="nav-group-label">ESPACIO DE TRABAJO</div>
+      <nav class="nav" id="mainNav">
+        <button class="nav-item active" data-nav="panel" type="button"><span class="nav-icon" data-icon="dashboard"></span><span>Panel general</span></button>
+        <button class="nav-item" data-nav="registro" type="button"><span class="nav-icon" data-icon="clipboard"></span><span>Registro de riesgos</span><span class="nav-count" id="navRiskCount">10</span></button>
+        <button class="nav-item" data-nav="matriz" type="button"><span class="nav-icon" data-icon="grid"></span><span>Matriz 5 × 5</span></button>
+        <button class="nav-item" data-nav="tratamientos" type="button"><span class="nav-icon" data-icon="shield"></span><span>Tratamientos</span></button>
+      </nav>
+      <div class="nav-group-label space-label">DOCUMENTACIÓN</div>
+      <nav class="nav">
+        <button class="nav-item" data-nav="metodologia" type="button"><span class="nav-icon" data-icon="book"></span><span>Metodología</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-status"><span class="status-dot"></span><div><strong>Registro activo</strong><small>Datos guardados en este navegador</small></div></div>
+        <div class="sidebar-footer">CIB-10 · Gestión de Riesgos<br>InnovaTech Solutions S.A.</div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb-wrap"><button type="button" class="icon-button mobile-menu" id="menuToggle" aria-label="Abrir menú"><span data-icon="menu"></span></button><span class="breadcrumb">SGSI</span><span class="chevron">/</span><span class="breadcrumb current" id="breadcrumbTitle">Panel general</span></div>
+        <div class="topbar-actions">
+          <div class="save-status" id="saveStatus"><span class="save-dot"></span> Guardado local</div>
+          <button type="button" class="button button-secondary presentation-launch" data-presentation="start" title="Iniciar presentación guiada"><span data-icon="spark"></span><span class="presentation-label">Modo exposición</span></button>
+          <div class="dropdown-wrap"><button type="button" class="button button-secondary export-button" id="exportToggle"><span data-icon="download"></span><span>Exportar</span><span data-icon="chevron-down"></span></button>
+            <div class="dropdown hidden" id="exportMenu" role="menu"><button type="button" data-action="export-json">Respaldo completo (JSON)</button><button type="button" data-action="export-csv">Registro para Excel (CSV)</button><button type="button" data-action="import-json">Importar respaldo (JSON)</button></div>
+          </div>
+          <button type="button" class="button button-primary" id="quickAdd"><span data-icon="plus"></span><span>Nuevo riesgo</span></button>
+        </div>
+      </header>
+      <main id="mainContent" tabindex="-1"></main>
+      <footer class="workspace-footer"><span>INNOVATECH / RISK CONTROL <strong>V3.1</strong> · Gestión de riesgos SGSI</span><span>ISO/IEC 27001 · Metodología de referencia</span></footer>
+    </div>
+  </div>
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <div id="presentationBar" class="presentation-bar hidden" role="region" aria-label="Navegación de presentación">
+    <div class="present-now"><span class="present-pulse" aria-hidden="true"></span><span><small>RECORRIDO GUIADO · <span id="presentationCount">01 / 05</span></small><strong id="presentationPrompt">Panorama de riesgos</strong></span></div>
+    <div class="present-actions"><button type="button" class="present-btn" data-presentation="prev">Anterior</button><button type="button" class="present-btn present-btn-primary" data-presentation="next">Siguiente <span aria-hidden="true">→</span></button><button type="button" class="present-btn present-btn-exit" data-presentation="exit">Salir</button></div>
+  </div>
+  <input id="importFile" type="file" accept="application/json,.json" hidden>
+  <script>
+/* Valores iniciales extraídos de la matriz del proyecto. Estimaciones académicas. */
+const SEED_RISKS = [
+  {
+    "id": "R-001",
+    "assetId": "A-01",
+    "asset": "Repositorios de código fuente",
+    "event": "Acceso no autorizado o robo de código",
+    "threat": "Acceso indebido al repositorio",
+    "vulnerability": "Permisos amplios y protección insuficiente de cuentas",
+    "frequency": 1.2,
+    "loss": 12000000,
+    "residualFrequency": 0.35,
+    "residualLoss": 12000000,
+    "treatment": "Mitigar",
+    "controls": "Implementar autenticación multifactor (MFA), limitar permisos según funciones y revisar periódicamente los accesos",
+    "owner": "Administrador de TI / Líder de desarrollo",
+    "dueDays": 15,
+    "controlStatus": "Propuesto",
+    "status": "Identificado",
+    "identified": "2026-11-14",
+    "review": "2026-12-14",
+    "notes": "",
+    "rationale": "El acceso al código es un escenario plausible en operaciones de desarrollo; MFA y mínimo privilegio reducen la ocurrencia esperada."
+  },
+  {
+    "id": "R-002",
+    "assetId": "A-02",
+    "asset": "Bases de datos de clientes",
+    "event": "Exposición de información confidencial",
+    "threat": "Robo de datos por credenciales comprometidas",
+    "vulnerability": "Privilegios excesivos y monitoreo de accesos insuficiente",
+    "frequency": 0.6,
+    "loss": 24000000,
+    "residualFrequency": 0.15,
+    "residualLoss": 24000000,
+    "treatment": "Mitigar",
+    "controls": "Cifrar las bases de datos, establecer controles de acceso y realizar auditorías para detectar accesos sospechosos",
+    "owner": "Administrador de bases de datos",
+    "dueDays": 15,
+    "controlStatus": "Propuesto",
+    "status": "Identificado",
+    "identified": "2026-11-14",
+    "review": "2026-12-14",
+    "notes": "",
+    "rationale": "La exposición de datos de clientes financieros y de salud puede generar costos elevados; cifrado y auditoría reducen exposición, no eliminan el daño potencial."
+  },
+  {
+    "id": "R-003",
+    "assetId": "A-03",
+    "asset": "Infraestructura en la nube",
+    "event": "Configuraciones inseguras que expongan recursos",
+    "threat": "Acceso externo no autorizado",
+    "vulnerability": "Configuración incorrecta de permisos y recursos",
+    "frequency": 3.2,
+    "loss": 18000000,
+    "residualFrequency": 0.7,
+    "residualLoss": 18000000,
+    "treatment": "Mitigar",
+    "controls": "Revisar las configuraciones de seguridad, restringir accesos públicos y activar alertas de actividad sospechosa",
+    "owner": "Administrador de infraestructura",
+    "dueDays": 20,
+    "controlStatus": "Propuesto",
+    "status": "Identificado",
+    "identified": "2026-11-14",
+    "review": "2026-12-14",
+    "notes": "",
+    "rationale": "Cambios frecuentes en servicios cloud pueden favorecer errores de configuración; revisión y alertas reducen exposiciones."
+  },
+  {
+    "id": "R-004",
+    "assetId": "A-04",
+    "asset": "Equipos corporativos",
+    "event": "Infección por ransomware",
+    "threat": "Malware entregado por phishing",
+    "vulnerability": "Protección de endpoint y capacitación insuficientes",
+    "frequency": 1.8,
+    "loss": 8000000,
+    "residualFrequency": 0.5,
+    "residualLoss": 8000000,
+    "treatment": "Mitigar",
+    "controls": "Instalar antivirus y herramientas de protección, mantener los equipos actualizados y capacitar a los empleados para evitar archivos maliciosos",
+    "owner": "Soporte técnico / Seguridad informática",
+    "dueDays": 15,
+    "controlStatus": "Propuesto",
+    "status": "Identificado",
+    "identified": "2026-11-14",
+    "review": "2026-12-14",
+    "notes": "",
+    "rationale": "Las estaciones de trabajo están expuestas a malware; protección, actualizaciones y capacitación reducen incidentes."
+  },
+  {
+    "id": "R-005",
+    "assetId": "A-05",
+    "asset": "Plataforma CI/CD",
+    "event": "Compromiso de secretos de despliegue",
+    "threat": "Compromiso de pipeline o secretos",
+    "vulnerability": "Secretos expuestos y permisos de servicio demasiado amplios",
+    "frequency": 0.7,
+    "loss": 18000000,
+    "residualFrequency": 0.1,
+    "residualLoss": 18000000,
+    "treatment": "Mitigar",
+    "controls": "Proteger las credenciales, utilizar gestores de secretos, restringir permisos y rotar periódicamente las claves de acceso",
+    "owner": "Encargado de desarrollo y despliegue de software",
+    "dueDays": 15,
+    "controlStatus": "Propuesto",
+    "status": "Identificado",
+    "identified": "2026-11-14",
+    "review": "2026-12-14",
+    "notes": "",
+    "rationale": "La filtración de secretos puede comprometer despliegues y servicios; rotación y gestión de credenciales reducen la ocurrencia."
+  },
+  {
+    "id": "R-006",
+    "assetId": "A-06",
+    "asset": "Sistemas de respaldo",
+    "event": "Pérdida de información sin recuperación",
+    "threat": "Borrado, corrupción o fallo de respaldos",
+    "vulnerability": "Restauraciones no probadas y respaldos no aislados",
+    "frequency": 0.4,
+    "loss": 20000000,
+    "residualFrequency": 0.12,
+    "residualLoss": 20000000,
+    "treatment": "Mitigar",
+    "controls": "Realizar copias de seguridad automáticas, mantener respaldos externos y ejecutar pruebas periódicas de recuperación",
+    "owner": "Administrador de sistemas",
+    "dueDays": 20,
+    "controlStatus": "Propuesto",
+    "status": "Identificado",
+    "identified": "2026-11-14",
+    "review": "2026-12-14",
+    "notes": "",
+    "rationale": "Una restauración fallida podría causar pérdidas significativas; respaldos externos y pruebas reducen el riesgo de pérdida irrecuperable."
+  },
+  {
+    "id": "R-007",
+    "assetId": "A-07",
+    "asset": "Sistema de identidades y accesos",
+    "event": "Compromiso de cuentas corporativas",
+    "threat": "Robo de credenciales y phishing",
+    "vulnerability": "MFA no uniforme y revisión de privilegios insuficiente",
+    "frequency": 1.5,
+    "loss": 9000000,
+    "residualFrequency": 0.5,
+    "residualLoss": 9000000,
+    "treatment": "Mitigar",
+    "controls": "Implementar autenticación multifactor, políticas de contraseñas seguras y bloqueo de cuentas ante intentos sospechosos",
+    "owner": "Administrador de TI",
+    "dueDays": 10,
+    "controlStatus": "Propuesto",
+    "status": "Identificado",
+    "identified": "2026-11-14",
+    "review": "2026-12-14",
+    "notes": "",
+    "rationale": "Las cuentas corporativas son un objetivo recurrente; MFA, contraseñas y bloqueos reducen compromisos exitosos."
+  },
+  {
+    "id": "R-008",
+    "assetId": "A-08",
+    "asset": "Red corporativa y acceso VPN",
+    "event": "Accesos remotos no autorizados",
+    "threat": "Uso indebido de credenciales de VPN",
+    "vulnerability": "Acceso remoto sin defensa suficiente y segmentación limitada",
+    "frequency": 0.8,
+    "loss": 6000000,
+    "residualFrequency": 0.15,
+    "residualLoss": 6000000,
+    "treatment": "Mitigar",
+    "controls": "Configurar VPN segura, utilizar MFA, monitorear conexiones y restringir el acceso a usuarios autorizados",
+    "owner": "Administrador de redes",
+    "dueDays": 15,
+    "controlStatus": "Propuesto",
+    "status": "Identificado",
+    "identified": "2026-11-14",
+    "review": "2026-12-14",
+    "notes": "",
+    "rationale": "La conexión remota supone superficie de ataque; VPN segura y MFA reducen accesos indebidos."
+  },
+  {
+    "id": "R-009",
+    "assetId": "A-09",
+    "asset": "Aplicaciones web desarrolladas",
+    "event": "Explotación de vulnerabilidades",
+    "threat": "Ataques a aplicaciones o APIs",
+    "vulnerability": "Validación deficiente de entradas y gestión tardía de vulnerabilidades",
+    "frequency": 2.2,
+    "loss": 20000000,
+    "residualFrequency": 0.5,
+    "residualLoss": 20000000,
+    "treatment": "Mitigar",
+    "controls": "Realizar pruebas de seguridad, actualizar componentes, corregir vulnerabilidades y aplicar parches de seguridad",
+    "owner": "Administrador de TI",
+    "dueDays": 30,
+    "controlStatus": "Propuesto",
+    "status": "Identificado",
+    "identified": "2026-11-14",
+    "review": "2026-12-14",
+    "notes": "",
+    "rationale": "Aplicaciones web pueden presentar fallas explotables; pruebas, parches y correcciones reducen la ocurrencia, pero el daño posible se mantiene."
+  },
+  {
+    "id": "R-010",
+    "assetId": "A-10",
+    "asset": "Documentación de proyectos y contratos",
+    "event": "Divulgación accidental de información",
+    "threat": "Compartición indebida de documentos",
+    "vulnerability": "Permisos de carpetas y controles de clasificación insuficientes",
+    "frequency": 1.6,
+    "loss": 3000000,
+    "residualFrequency": 0.5,
+    "residualLoss": 3000000,
+    "treatment": "Mitigar",
+    "controls": "Hacer clasificación de los documentos, restringir permisos, utilizar almacenamiento seguro y capacitar al personal sobre el manejo de información confidencial",
+    "owner": "Gerencia / Recursos Humanos",
+    "dueDays": 20,
+    "controlStatus": "Propuesto",
+    "status": "Identificado",
+    "identified": "2026-11-14",
+    "review": "2026-12-14",
+    "notes": "",
+    "rationale": "Errores humanos al compartir documentos son plausibles; clasificación, permisos y formación reducen exposiciones accidentales."
+  }
+];
+
+</script>
+  <script>
+/* InnovaTech Risk Control — aplicación estática de registro de riesgos SGSI.
+   Metodología: frecuencia estimada/año, pérdida estimada/incident e y matriz 5x5 de la clase.
+   Las estimaciones iniciales son hipótesis académicas, no auditorías reales.
+   Persistencia local; sin servicios externos ni base de datos compartida. */
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'innovatech-risk-control-v1';
+  const P_NAMES = ['Baja','Media','Alta','Muy alta','Crítica'];
+  const I_NAMES = ['Bajo','Medio','Alto','Muy alto','Crítico'];
+  const LEVELS = ['Bajo','Medio','Alto','Crítico'];
+  const COLORS = {Bajo:'#81ba70',Medio:'#ffca43',Alto:'#f8893c',Crítico:'#e84d40'};
+  // Coincide casilla por casilla con la matriz 5x5 escogida por el grupo.
+  const MATRIX_LEVELS = [
+    ['Bajo','Bajo','Bajo','Medio','Medio'],
+    ['Bajo','Medio','Medio','Medio','Alto'],
+    ['Medio','Medio','Alto','Alto','Alto'],
+    ['Medio','Alto','Alto','Crítico','Crítico'],
+    ['Medio','Alto','Crítico','Crítico','Crítico']
+  ];
+  const ICONS = {
+    dashboard:'<rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/>',
+    clipboard:'<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6M9 15h6"/>',
+    grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+    shield:'<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>',
+    book:'<path d="M4 19V5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1-2-2Zm0 0a2 2 0 0 1 2-2h14"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>',
+    download:'<path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/>',
+    'chevron-down':'<path d="m6 9 6 6 6-6"/>',
+    menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+    search:'<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/>',
+    eye:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/>',
+    edit:'<path d="M12 20h9M4 17l.5 3.5L8 20l11-11-3.5-3.5L4 17Z"/><path d="m13 8 3 3"/>',
+    trash:'<path d="M4 7h16M9 4h6M6 7l1 14h10l1-14M10 11v6M14 11v6"/>',
+    close:'<path d="M5 5l14 14M19 5 5 19"/>',
+    info:'<circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7h.01"/>',
+    alert:'<path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5m0 3h.01"/>',
+    check:'<path d="m5 12 4 4L19 6"/>',
+    layers:'<rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="15" width="18" height="5" rx="1.5"/><path d="M7 9v6m10-6v6"/>',
+    trending:'<path d="M3 17 9 11l4 4 8-8M14 7h7v7"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',
+    filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',
+    refresh:'<path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 9a7 7 0 0 1 12-2l2 5M4 12l2 5a7 7 0 0 0 12-2"/>',
+    arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>'
+  };
+  const icon = (name, size=18) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.info}</svg>`;
+  const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmtMoney = n => '₡' + Number(n || 0).toLocaleString('es-CR',{maximumFractionDigits:0});
+  const fmtNum = n => Number(n || 0).toLocaleString('es-CR',{maximumFractionDigits:2});
+  const fmtDate = value => value ? new Date(value + 'T12:00:00').toLocaleDateString('es-CR',{day:'2-digit',month:'short',year:'numeric'}) : 'Sin definir';
+  const toIso = (d=new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const pValue = n => n < .2 ? 1 : n < 1 ? 2 : n < 3 ? 3 : n < 6 ? 4 : 5;
+  const iValue = n => n < 250000 ? 1 : n < 1000000 ? 2 : n < 5000000 ? 3 : n < 15000000 ? 4 : 5;
+  const evaluation = (r, residual=false) => {
+    const p = pValue(Number(residual ? r.residualFrequency : r.frequency));
+    const i = iValue(Number(residual ? r.residualLoss : r.loss));
+    return {p,i,score:p*i,level:MATRIX_LEVELS[p-1][i-1]};
+  };
+  const pill = (value, extra='') => `<span class="pill pill-${({Bajo:'low',Medio:'medium',Alto:'high',Crítico:'critical'})[value]||'neutral'} ${extra}">${esc(value)}</span>`;
+  const levelColor = level => COLORS[level] || '#8ca1b0';
+  const riskRef = r => `${esc(r.id)} · ${esc(r.assetId)}`;
+  const deepCopy = data => JSON.parse(JSON.stringify(data));
+  let records = deepCopy(SEED_RISKS);
+  let activeView = 'panel';
+  let matrixMode = 'inherent';
+  let filters = {query:'', asset:'', level:'', status:'', owner:''};
+  let sortKey = 'id', sortDirection = 1;
+  let toastTimer;
+  let activeModalID = null;
+  let presentationMode = false;
+  const presentationSequence=[
+    {view:'panel',name:'Panorama de riesgos'},
+    {view:'matriz',name:'Valoración y matriz 5 × 5'},
+    {view:'registro',name:'Identificación y registro'},
+    {view:'tratamientos',name:'Controles y seguimiento'},
+    {view:'metodologia',name:'Criterios de evaluación'}
+  ];
+  let storageOk = true;
+
+  function safeNumber(value, fallback=0){const x=Number(value);return Number.isFinite(x)&&x>=0 ? x : fallback;}
+  function normalizeRecord(raw){
+    const s=(x,n=1500)=>String(x??'').trim().slice(0,n);
+    if(!raw || typeof raw !== 'object') throw new Error('Registro inválido');
+    const id=s(raw.id,40).toUpperCase(), assetId=s(raw.assetId,40).toUpperCase();
+    if(!/^R-\d{3,}$/.test(id) || !/^A-\d{2,}$/.test(assetId)) throw new Error(`Identificador inválido: ${id||'(vacío)'}`);
+    if(!s(raw.asset) || !s(raw.event) || !s(raw.threat) || !s(raw.vulnerability)) throw new Error(`Campos de identificación incompletos: ${id}`);
+    for(const k of ['frequency','loss','residualFrequency','residualLoss']) if(raw[k]==null || !Number.isFinite(Number(raw[k])) || Number(raw[k])<0) throw new Error(`Valoración no válida para ${id}: ${k}`);
+    const validIso = v => /^\d{4}-\d{2}-\d{2}$/.test(s(v,20));
+    return {
+      id,assetId,asset:s(raw.asset,200),event:s(raw.event,260),threat:s(raw.threat,550),vulnerability:s(raw.vulnerability,550),
+      frequency:safeNumber(raw.frequency),loss:safeNumber(raw.loss),residualFrequency:safeNumber(raw.residualFrequency),residualLoss:safeNumber(raw.residualLoss),
+      treatment:['Mitigar','Transferir','Aceptar','Evitar'].includes(raw.treatment)?raw.treatment:'Mitigar',
+      controls:s(raw.controls,5000),owner:s(raw.owner,250),dueDays:Math.min(3650,Math.round(safeNumber(raw.dueDays))),
+      controlStatus:['Propuesto','En ejecución','Implementado','Verificado'].includes(raw.controlStatus)?raw.controlStatus:'Propuesto',
+      status:['Identificado','En tratamiento','Mitigado','Cerrado','En observación'].includes(raw.status)?raw.status:'Identificado',
+      identified:validIso(raw.identified)?s(raw.identified,20):'',review:validIso(raw.review)?s(raw.review,20):'',
+      notes:s(raw.notes,2500)==='Supuesto académico; pendiente de validar. Residual proyectado, no verificado.'?'':s(raw.notes,2500),rationale:s(raw.rationale,2500)
+    };
+  }
+  function store(){
+    try {localStorage.setItem(STORAGE_KEY, JSON.stringify({version:1,records,updated:new Date().toISOString()}));storageOk=true;}
+    catch(err){storageOk=false;toast('No se pudo guardar en este navegador. Exportá un respaldo JSON.','error');}
+    document.getElementById('saveStatus').innerHTML=`<span class="save-dot"></span> ${storageOk?'Guardado local':'Solo en memoria'}`;
+  }
+  function restore(){
+    try{
+      const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return;
+      const item=JSON.parse(raw);if(!item || !Array.isArray(item.records))return;
+      const list=item.records.map(normalizeRecord);
+      if(new Set(list.map(x=>x.id)).size!==list.length)throw new Error('IDs duplicados');
+      records=list;
+    }catch(err){console.warn('No se pudo abrir el respaldo local:',err);storageOk=false;}
+  }
+  function toast(message,type='ok'){
+    const root=document.getElementById('toastRoot');root.innerHTML=`<div class="toast ${type==='error'?'error':''}">${esc(message)}</div>`;
+    clearTimeout(toastTimer);toastTimer=setTimeout(()=>{root.innerHTML='';},4300);
+  }
+  function titleBlock(overline,title,subtitle,actions=''){
+    return `<div class="page-head"><div><div class="eyebrow">${esc(overline)}</div><h1>${esc(title)}</h1><p class="page-sub">${esc(subtitle)}</p></div>${actions?`<div class="page-actions">${actions}</div>`:''}</div>`;
+  }
+  function sectionTitle(title,subtitle,action=''){
+    return `<div class="card-title-row"><div class="card-title-group"><h2>${esc(title)}</h2><p>${esc(subtitle)}</p></div>${action}</div>`;
+  }
+  function severityCounts(list, residual=false){
+    const res={Bajo:0,Medio:0,Alto:0,Crítico:0};
+    list.forEach(r=>res[evaluation(r,residual).level]++);
+    return res;
+  }
+  function distHtml(list,residual=false){
+    const counts=severityCounts(list,residual), total=list.length||1;
+    return `<div class="distribution">${LEVELS.slice().reverse().map(level=>`<div class="distribution-count"><span class="distribution-number">${counts[level]}</span><span class="distribution-label">${esc(level)}</span></div>`).join('')}</div><div class="stacked-bar">${LEVELS.slice().reverse().map(level=>`<span style="width:${100*counts[level]/total}%;background:${levelColor(level)}" title="${level}: ${counts[level]}"></span>`).join('')}</div><div class="legend">${LEVELS.slice().reverse().map(level=>`<span class="legend-i"><span class="legend-swatch" style="background:${levelColor(level)}"></span>${level}</span>`).join('')}</div>`;
+  }
+  function metric(label,value,note,ico,type=''){
+    return `<div class="card metric-card ${type}"><div class="metric-top"><span>${esc(label)}</span><span class="metric-icon">${icon(ico,17)}</span></div><div><div class="metric-value">${esc(value)}</div><div class="metric-note">${esc(note)}</div></div></div>`;
+  }
+  function sortedPriorities(){
+    return records.slice().sort((a,b)=>{
+      const ea=evaluation(a),eb=evaluation(b);
+      return (LEVELS.indexOf(eb.level)-LEVELS.indexOf(ea.level)) || (eb.score-ea.score) || a.id.localeCompare(b.id);
+    });
+  }
+
+  function dashboardMiniHeatmap(){
+    const counts = Array.from({length:5},()=>Array(5).fill(0));
+    records.forEach(r=>{const ev=evaluation(r);counts[ev.p-1][ev.i-1]++;});
+    let cells='<div class="miniheat-label">P / I</div>';
+    for(let i=1;i<=5;i++)cells+=`<div class="miniheat-head">${i}</div>`;
+    for(let p=5;p>=1;p--){
+      cells+=`<div class="miniheat-head miniheat-axis">${p}</div>`;
+      for(let i=1;i<=5;i++){
+        const severity=MATRIX_LEVELS[p-1][i-1], n=counts[p-1][i-1];
+        cells+=`<div class="miniheat-cell" style="--cell:${COLORS[severity]};opacity:${n?1:.62}" title="P${p} · I${i} | ${severity} | ${n} riesgo(s)"><strong>${n || '·'}</strong></div>`;
+      }
+    }
+    return `<div class="miniheat-wrap"><div class="miniheat-top"><strong>Mapa de ubicación · 5 × 5</strong><span>${records.length} riesgos evaluados</span></div><div class="miniheat-grid" aria-label="Matriz resumen de probabilidad e impacto">${cells}</div><p>Ubicación actual de los riesgos. Seleccioná «Ir a la matriz» para consultar los identificadores y los detalles.</p></div>`;
+  }
+
+  function renderPanel(){
+    const counts=severityCounts(records);
+    const residualCounts=severityCounts(records,true);
+    const pending=records.filter(r=>!['Implementado','Verificado'].includes(r.controlStatus)).length;
+    const high=counts.Alto+counts.Crítico;
+    const residualHigh=residualCounts.Alto+residualCounts.Crítico;
+    const priorities=sortedPriorities().slice(0,5);
+    const total=records.length||1;
+    const criticalPct=((counts.Crítico/total)*100).toFixed(2);
+    const highPct=(((counts.Crítico+counts.Alto)/total)*100).toFixed(2);
+    const mediumPct=(((counts.Crítico+counts.Alto+counts.Medio)/total)*100).toFixed(2);
+    const lowPct='100';
+    const now=new Date();
+    const dateLabel=now.toLocaleDateString('es-CR',{year:'numeric',month:'long',day:'numeric'});
+    const timeLabel=now.toLocaleTimeString('es-CR',{hour:'2-digit',minute:'2-digit'});
+    const controlRows=[
+      ['Propuesto',records.filter(r=>r.controlStatus==='Propuesto').length],
+      ['En ejecución',records.filter(r=>r.controlStatus==='En ejecución').length],
+      ['Implementado',records.filter(r=>r.controlStatus==='Implementado').length],
+      ['Verificado',records.filter(r=>r.controlStatus==='Verificado').length]
+    ];
+    const topCritical=priorities.filter(r=>['Crítico','Alto'].includes(evaluation(r).level)).length;
+    const scoreAvg=(records.reduce((a,r)=>a+evaluation(r).score,0)/Math.max(1,records.length)).toFixed(1);
+    const residualAvg=(records.reduce((a,r)=>a+evaluation(r,true).score,0)/Math.max(1,records.length)).toFixed(1);
+    const ownerSet=[...new Set(records.map(r=>r.owner).filter(Boolean))].length;
+    const dominantLevel=LEVELS.slice().sort((a,b)=>counts[b]-counts[a])[0];
+    const dominantCount=counts[dominantLevel];
+    const chartValues=[counts.Bajo,counts.Medio,counts.Alto,counts.Crítico,residualCounts.Bajo,residualCounts.Medio,residualCounts.Alto,residualCounts.Crítico];
+    const chartMax=Math.max(1,...chartValues);
+    const chartNames=['IB','IM','IA','IC','RB','RM','RA','RC'];
+    const chartColors=[COLORS.Bajo,COLORS.Medio,COLORS.Alto,COLORS.Crítico,COLORS.Bajo,COLORS.Medio,COLORS.Alto,COLORS.Crítico];
+    const chartBars=chartValues.map((n,i)=>`<div class="bar" role="img" aria-label="${i<4?'Inherente':'Residual'} ${LEVELS[i%4]}: ${n}" title="${i<4?'Inherente':'Residual'} ${LEVELS[i%4]}: ${n}" data-label="${chartNames[i]}" data-value="${n}" style="height:${Math.max(5,Math.round(n/chartMax*100))}%;background:linear-gradient(180deg,${chartColors[i]},${chartColors[i]}C0)"></div>`).join('');
+    return `<div class="page-container dashboard-future">${titleBlock('CENTRO DE CONTROL SGSI','Dashboard de seguridad','Vista ejecutiva y operativa del plan de gestión de riesgos para InnovaTech Solutions S.A.',`<button type="button" class="button button-secondary" data-nav="registro">${icon('clipboard',16)} Abrir registro</button>`) }
+      <section class="future-hero panel-wave">
+        <div class="future-hero-grid">
+          <div>
+            <div class="command-label"><span class="command-dot"></span> VISIÓN ESTRATÉGICA DEL SGSI</div>
+            <h2 class="future-title">Centro de <span class="accent-word">inteligencia</span> de riesgos</h2>
+            <p class="future-copy">Una visión ejecutiva del escenario InnovaTech: riesgos identificados, exposición económica, controles propuestos y riesgo residual proyectado. Cada indicador se calcula directamente desde el registro de la herramienta.</p>
+            <ul class="topline-meta">
+              <li>${icon('shield',14)} Alineación metodológica con ISO/IEC 27001</li>
+              <li>${icon('layers',14)} Catálogo integral de riesgos</li>
+              <li>${icon('grid',14)} Matriz 5 × 5 adaptada al caso</li>
+            </ul>
+            <div class="live-clock"><span class="command-dot subtle-pulse"></span> Hora del dispositivo <strong id="dashboardClock">${esc(dateLabel)}</strong> · <span id="dashboardTime">${esc(timeLabel)}</span></div>
+            <div class="future-chip-row">
+              <span class="future-chip"><strong>${records.length}</strong> riesgos catalogados</span>
+              <span class="future-chip"><strong>${high}</strong> riesgos altos o críticos</span>
+              <span class="future-chip"><strong>${pending}</strong> controles pendientes</span>
+              <span class="future-chip"><strong>${residualHigh}</strong> riesgos altos/críticos residuales</span>
+            </div>
+            <div class="future-actions">
+              <button type="button" class="button button-primary future-button-glow" data-nav="matriz">${icon('grid',16)} Ver matriz 5 × 5</button>
+              <button type="button" class="button button-secondary" data-nav="tratamientos">${icon('shield',16)} Revisar tratamientos</button>
+            </div>
+          </div>
+          <div class="future-side">
+            <section class="orbit-card" style="--critical:${criticalPct};--high:${highPct};--medium:${mediumPct};--low:${lowPct}">
+              <div class="orbit-head"><div><div class="orbit-eyebrow">Perfil de exposición</div><div class="orbit-title">Risk Orbit <span class="mod-tag">01 / RADAR</span></div></div>${pill(counts.Crítico>0?'Crítico':counts.Alto>0?'Alto':counts.Medio>0?'Medio':'Bajo')}</div>
+              <div class="orbit-ring-wrap"><div class="orbit-ring"><div class="orbit-center"><strong>${high}</strong><span>ALTO + CRÍTICO</span></div></div></div>
+              <div class="orbit-legend">
+                <div class="orbit-legend-item"><div class="orbit-legend-left"><span class="orbit-swatch" style="background:var(--critical)"></span><span>Crítico</span></div><strong>${counts.Crítico}</strong></div>
+                <div class="orbit-legend-item"><div class="orbit-legend-left"><span class="orbit-swatch" style="background:var(--high)"></span><span>Alto</span></div><strong>${counts.Alto}</strong></div>
+                <div class="orbit-legend-item"><div class="orbit-legend-left"><span class="orbit-swatch" style="background:var(--medium)"></span><span>Medio</span></div><strong>${counts.Medio}</strong></div>
+                <div class="orbit-legend-item"><div class="orbit-legend-left"><span class="orbit-swatch" style="background:var(--low)"></span><span>Bajo</span></div><strong>${counts.Bajo}</strong></div>
+              </div>
+            </section>
+            <section class="signal-card">
+              <div class="orbit-head"><div><div class="orbit-eyebrow">Seguimiento del plan</div><div class="orbit-title">Control Pulse <span class="mod-tag">02 / SEGUIMIENTO</span></div></div></div>
+              <div class="signal-grid">
+                <div class="signal-tile"><div class="signal-label">Riesgo inherente</div><div class="signal-value">${high}</div><div class="signal-note">Altos y críticos antes del tratamiento.</div></div>
+                <div class="signal-tile"><div class="signal-label">Riesgo residual</div><div class="signal-value">${residualHigh}</div><div class="signal-note">Altos y críticos proyectados luego de controles.</div></div>
+                <div class="signal-tile"><div class="signal-label">Cobertura</div><div class="signal-value">${records.length-pending}</div><div class="signal-note">Controles ya implementados o verificados.</div></div>
+                <div class="signal-tile"><div class="signal-label">Exposición</div><div class="signal-value">${Math.round((high/total)*100)}%</div><div class="signal-note">Porcentaje de riesgos con atención prioritaria.</div></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+      <section class="telemetry-strip">
+        <article class="telemetry-card"><div class="telemetry-label">Catálogo activo</div><div class="telemetry-value">${records.length}</div><div class="telemetry-copy">Total de riesgos documentados en la herramienta.</div><div class="telemetry-trace"><span style="width:100%"></span></div></article>
+        <article class="telemetry-card"><div class="telemetry-label">Prioridad crítica</div><div class="telemetry-value">${counts.Crítico}</div><div class="telemetry-copy">Riesgos en rojo que requieren máxima atención.</div><div class="telemetry-trace"><span style="width:${Math.max(8,(counts.Crítico/Math.max(1,records.length))*100)}%;background:linear-gradient(90deg,#ff7a68,#e84d40)"></span></div></article>
+        <article class="telemetry-card"><div class="telemetry-label">Pendientes</div><div class="telemetry-value">${pending}</div><div class="telemetry-copy">Controles todavía propuestos o en ejecución.</div><div class="telemetry-trace"><span style="width:${Math.max(8,(pending/Math.max(1,records.length))*100)}%;background:linear-gradient(90deg,#ffca43,#f8893c)"></span></div></article>
+        <article class="telemetry-card"><div class="telemetry-label">Reducción esperada</div><div class="telemetry-value">${Math.max(0,high-residualHigh)}</div><div class="telemetry-copy">Disminución proyectada en riesgos altos/críticos.</div><div class="telemetry-trace"><span style="width:${Math.max(8,((Math.max(0,high-residualHigh))/Math.max(1,high))*100)}%;background:linear-gradient(90deg,#55c6a2,#3a7dff)"></span></div></article>
+      </section>
+      <div class="dashboard-section-grid">
+        <section class="command-card dark">${sectionTitle('Mapa de severidad','Distribución general del riesgo inherente',`<button type="button" class="text-link" data-nav="matriz">Ir a la matriz ${icon('arrow',13)}</button>`)}${distHtml(records)}
+          <div class="quick-grid" style="margin-top:18px">
+            <div class="quick-tile"><strong>Activos en observación</strong><p>La herramienta vincula cada riesgo con su activo afectado para sostener trazabilidad técnica y gerencial.</p></div>
+            <div class="quick-tile"><strong>Evaluación uniforme</strong><p>Probabilidad por frecuencia anual e impacto por pérdida económica, siguiendo la metodología acordada por el equipo.</p></div>
+          </div>
+          ${dashboardMiniHeatmap()}
+        </section>
+        <section class="command-card dark">${sectionTitle('Estado del tratamiento','Flujo actual de controles y seguimiento')}
+          <div class="status-stream">${controlRows.map(([label,num])=>`<div class="stream-row"><span>${label}</span><div class="stream-bar"><i style="width:${Math.max(5,(num/Math.max(1,records.length))*100)}%"></i></div><div class="stream-value">${num}</div></div>`).join('')}</div>
+          <div class="mini-chart-card" style="margin-top:18px"><div class="mini-chart-title"><strong>Riesgo por nivel · antes y después</strong><span>Comparación · no temporal</span></div><div class="sparkline" aria-label="Comparación del número de riesgos por nivel inherente y residual">${chartBars}</div><div class="chart-key">I = inherente · R = residual · B = bajo · M = medio · A = alto · C = crítico</div></div>
+          <p class="page-sub" style="margin-top:16px">El estado de control permite diferenciar entre una propuesta académica y una medida ya implementada o validada.</p>
+        </section>
+      </div>
+      <div class="dashboard-section-grid">
+        <section class="command-card">${sectionTitle('Watchlist prioritaria','Riesgos más relevantes para la toma de decisiones',`<button type="button" class="text-link" data-nav="registro">Ver todos ${icon('arrow',13)}</button>`)}
+          <div class="priority-list-future">${priorities.length?priorities.map(r=>{const ev=evaluation(r); return `<div class="priority-item-future"><div class="priority-badge">${esc(r.id)}</div><div class="priority-main"><strong title="${esc(r.event)}">${esc(r.event)}</strong><small>${esc(r.asset)} · ${esc(r.owner)}</small></div><div class="priority-score"><strong>${ev.score}</strong><span>PUNTAJE</span></div><div style="display:flex;align-items:center;gap:10px">${pill(ev.level)}<button type="button" class="icon-button" aria-label="Consultar ${esc(r.id)}" data-open="${esc(r.id)}">${icon('eye')}</button></div></div>`}).join(''):'<div class="empty">Todavía no hay riesgos registrados.</div>'}</div>
+          <div class="insight-grid">
+            <div class="insight-card"><span class="k">Promedio inherente</span><span class="v">${scoreAvg}</span><p>Puntaje promedio del escenario antes de aplicar los tratamientos.</p></div>
+            <div class="insight-card"><span class="k">Promedio residual</span><span class="v">${residualAvg}</span><p>Valor promedio proyectado después de aplicar controles propuestos.</p></div>
+            <div class="insight-card"><span class="k">Responsables</span><span class="v">${ownerSet}</span><p>Roles distintos involucrados en la administración y monitoreo de riesgos.</p></div>
+          </div>
+        </section>
+        <section class="command-card">${sectionTitle('Señales del tablero','Hallazgos rápidos para exposición')}<div class="alert-feed">
+            <div class="feed-item"><span class="feed-glow critical"></span><div class="feed-text"><strong>Riesgo de máxima prioridad</strong><p>${priorities.length?`${esc(priorities[0].id)} · ${esc(priorities[0].event)} (${esc(priorities[0].asset)}).`:'No hay riesgos registrados.'}</p><div class="feed-meta">${priorities.length?pill(evaluation(priorities[0]).level):''}<span class="legend-i">Según el registro actual</span></div></div></div>
+            <div class="feed-item"><span class="feed-glow high"></span><div class="feed-text"><strong>Severidad predominante</strong><p>${dominantCount} de ${records.length} riesgos aparecen clasificados como ${dominantLevel.toLowerCase()} bajo la matriz aprobada por el equipo.</p><div class="feed-meta">${pill(dominantLevel)}<span class="legend-i">Distribución calculada</span></div></div></div>
+            <div class="feed-item"><span class="feed-glow medium"></span><div class="feed-text"><strong>Riesgo residual proyectado</strong><p>${residualHigh} de ${records.length} riesgos se mantendrían altos o críticos después de aplicar los tratamientos propuestos; según la evaluación residual registrada.</p><div class="feed-meta"><span class="legend-i">Estimación posterior a controles</span></div></div></div>
+          </div>
+        </section>
+      </div>
+    </div>`;
+  }
+  const getFiltered = () => {
+    let list=records.filter(r=>{
+      const ev=evaluation(r);
+      const q=filters.query.toLowerCase();
+      return (!q || [r.id,r.assetId,r.asset,r.event,r.threat,r.vulnerability,r.owner,r.controls].some(x=>String(x).toLowerCase().includes(q))) &&
+        (!filters.asset || r.assetId===filters.asset) && (!filters.level || ev.level===filters.level) &&
+        (!filters.status || r.status===filters.status) && (!filters.owner || r.owner===filters.owner);
+    });
+    list.sort((a,b)=>{
+      let x=sortKey==='level'?LEVELS.indexOf(evaluation(a).level):sortKey==='score'?evaluation(a).score:a[sortKey];
+      let y=sortKey==='level'?LEVELS.indexOf(evaluation(b).level):sortKey==='score'?evaluation(b).score:b[sortKey];
+      return sortDirection*(typeof x==='number'?x-y:String(x??'').localeCompare(String(y??''),'es'));
+    });
+    return list;
+  };
+  const selectOptions = (arr,allLabel,value) => `<option value="">${esc(allLabel)}</option>${arr.map(v=>`<option value="${esc(v)}"${String(value)===String(v)?' selected':''}>${esc(v)}</option>`).join('')}`;
+  function registryTableRows(){
+    return getFiltered().map(r=>{
+      const e=evaluation(r),rr=evaluation(r,true);
+      return `<tr><td class="id-cell">${esc(r.id)}<span style="display:block;font-size:10px;font-weight:500;color:#91a2ad">${esc(r.assetId)}</span></td>
+        <td class="primary-cell"><strong>${esc(r.event)}</strong><span title="${esc(r.asset)}">${esc(r.asset)}</span></td>
+        <td><span class="numeric">${fmtNum(r.frequency)}/año</span><span style="display:block;color:#97a3ab;font-size:10px">P${e.p} · I${e.i}</span></td>
+        <td class="numeric"><strong>${e.score}</strong></td><td>${pill(e.level)}</td><td>${pill(rr.level)}</td>
+        <td><span style="font-size:11px;color:#536d7e">${esc(r.status)}</span></td>
+        <td style="max-width:180px;color:#6d8090;font-size:11px">${esc(r.owner)}</td>
+        <td><div class="table-actions"><button type="button" class="icon-button" data-open="${esc(r.id)}" title="Consultar riesgo" aria-label="Consultar ${esc(r.id)}">${icon('eye')}</button><button type="button" class="icon-button" data-edit="${esc(r.id)}" title="Editar riesgo" aria-label="Editar ${esc(r.id)}">${icon('edit')}</button><button type="button" class="icon-button delete" data-delete="${esc(r.id)}" title="Eliminar riesgo" aria-label="Eliminar ${esc(r.id)}">${icon('trash')}</button></div></td></tr>`;
+    }).join('') || `<tr><td colspan="9"><div class="empty"><strong>No se encontraron riesgos</strong><p>Probá cambiar los filtros o agregá un registro nuevo.</p></div></td></tr>`;
+  }
+  function renderRegistro(){
+    const assets=[...new Map(records.map(r=>[r.assetId, r.assetId])).values()].sort();
+    const owners=[...new Set(records.map(r=>r.owner))].sort((a,b)=>a.localeCompare(b,'es'));
+    const statuses=['Identificado','En tratamiento','Mitigado','En observación','Cerrado'];
+    return `<div class="page-container">${titleBlock('GESTIÓN DE ACTIVOS Y AMENAZAS','Registro de riesgos','Catálogo editable con evaluación automática, controles y trazabilidad. Cada registro vincula un activo y su riesgo.',`<button type="button" class="button button-soft" data-action="export-csv">${icon('download',16)} Descargar CSV</button>`)}
+      <div class="card data-card"><div class="data-toolbar"><div class="search-box">${icon('search')}<input id="searchRisks" type="search" autocomplete="off" placeholder="Buscar ID, activo, amenaza..." aria-label="Buscar riesgos" value="${esc(filters.query)}"></div>
+        <select class="select-filter" id="filterAsset" aria-label="Filtrar por activo">${selectOptions(assets,'Todos los activos',filters.asset)}</select>
+        <select class="select-filter" id="filterLevel" aria-label="Filtrar por nivel">${selectOptions(LEVELS,'Todos los niveles',filters.level)}</select>
+        <select class="select-filter" id="filterStatus" aria-label="Filtrar por estado">${selectOptions(statuses,'Todos los estados',filters.status)}</select>
+        <select class="select-filter" id="filterOwner" aria-label="Filtrar por responsable">${selectOptions(owners,'Todos los responsables',filters.owner)}</select>
+        <button type="button" class="icon-button" data-action="clear-filters" title="Limpiar filtros" aria-label="Limpiar filtros">${icon('refresh')}</button></div>
+        <div class="table-scroll"><table class="data-table"><thead><tr><th><button class="text-link" data-sort="id">ID</button></th><th><button class="text-link" data-sort="event">Riesgo / Activo</button></th><th>Probabilidad</th><th><button class="text-link" data-sort="score">P × I</button></th><th><button class="text-link" data-sort="level">Inherente</button></th><th>Residual</th><th><button class="text-link" data-sort="status">Estado</button></th><th><button class="text-link" data-sort="owner">Responsable</button></th><th style="text-align:right">Acciones</th></tr></thead><tbody id="riskTableBody">${registryTableRows()}</tbody></table></div>
+        <div class="table-footer"><span id="resultCount">Mostrando <strong>${getFiltered().length}</strong> de ${records.length} registros</span><span>Deslizá horizontalmente para ver más columnas</span></div>
+      </div>
+      <div class="note-banner note-warning">${icon('alert')}<div><strong>Los tratamientos todavía son propuestas.</strong> El riesgo residual se presenta como escenario posterior al control, no como resultado auditado.</div></div>
+    </div>`;
+  }
+  function renderMatrixGrid(residual=false){
+    let h=`<div class="matrix-frame"><div class="matrix-label">IMPACTO ECONÓMICO →</div><div class="matrix-grid"><div class="matrix-head matrix-corner">PROB. / IMP.</div>`;
+    for(let i=1;i<=5;i++)h+=`<div class="matrix-head">${i}<small>${esc(I_NAMES[i-1])}</small></div>`;
+    for(let p=5;p>=1;p--){
+      h+=`<div class="matrix-axis">${p}<small>${esc(P_NAMES[p-1])}</small></div>`;
+      for(let i=1;i<=5;i++){
+        const level=MATRIX_LEVELS[p-1][i-1];
+        const list=records.filter(r=>{const e=evaluation(r,residual);return e.p===p&&e.i===i;});
+        h+=`<div class="matrix-cell matrix-${({Bajo:'low',Medio:'medium',Alto:'high',Crítico:'critical'})[level]}" title="Probabilidad ${p}, impacto ${i}: ${level}; ${list.length} riesgo(s)">${list.map(r=>`<button type="button" class="risk-tag" data-open="${esc(r.id)}" title="${esc(r.id+' · '+r.event)}">${esc(r.id)}</button>`).join('')}</div>`;
+      }
+    }
+    h+=`</div><div class="legend" style="justify-content:center;margin-top:17px">${LEVELS.map(level=>`<span class="legend-i"><span class="legend-swatch" style="background:${levelColor(level)}"></span>${level}</span>`).join('')}</div><p class="matrix-guide">Seleccioná un identificador para consultar sus datos. La clasificación usa el color de cada casilla.</p></div>`;
+    return h;
+  }
+  function renderMatriz(){
+    const residual=matrixMode==='residual';const sorted=records.slice().sort((a,b)=>evaluation(b,residual).score-evaluation(a,residual).score);
+    const counts=severityCounts(records,residual);
+    return `<div class="page-container">${titleBlock('ANÁLISIS Y EVALUACIÓN','Matriz de riesgos 5 × 5','Clasificación basada en frecuencia anual de incidentes y pérdidas económicas estimadas.',`<div class="segmented" role="group" aria-label="Tipo de matriz"><button type="button" data-matrix-mode="inherent" class="${!residual?'active':''}">Inherente</button><button type="button" data-matrix-mode="residual" class="${residual?'active':''}">Residual proyectado</button></div>`)}
+      <div class="matrix-page-grid"><div>${renderMatrixGrid(residual)}</div>
+        <div class="card section-card">${sectionTitle(residual?'Riesgos después del control':'Distribución actual',residual?'Proyección si se ejecutan los controles':'Riesgos antes de aplicar controles')}${distHtml(records,residual)}
+          <div style="margin-top:24px">${sectionTitle('Detalle por severidad','Primeros riesgos de mayor puntuación')}</div>
+          <div class="matrix-summary-list">${sorted.slice(0,7).map(r=>`<div class="matrix-summary-item"><span><strong class="id-cell">${esc(r.id)}</strong> · <span style="color:#667f8e">${esc(r.event.length>35?r.event.slice(0,35)+'…':r.event)}</span></span><span>${pill(evaluation(r,residual).level)}</span></div>`).join('')||'<p class="empty">Sin riesgos registrados.</p>'}</div>
+        </div></div>
+    </div>`;
+  }
+  function renderTratamientos(){
+    const controlOrder=['Propuesto','En ejecución','Implementado','Verificado'];
+    const sorted=records.slice().sort((a,b)=>controlOrder.indexOf(a.controlStatus)-controlOrder.indexOf(b.controlStatus)||a.id.localeCompare(b.id));
+    return `<div class="page-container">${titleBlock('PLAN DE TRATAMIENTO','Tratamientos y responsables','Medidas acordadas por el grupo, responsables designados y plazos de implementación propuestos.',`<button type="button" class="button button-secondary" data-nav="registro">${icon('clipboard',16)} Ver registro</button>`)}
+      <div class="cards-grid">${metric('Tratamientos',records.length,'Riesgos con plan de acción','shield')}${metric('Pendientes',records.filter(r=>r.controlStatus==='Propuesto').length,'Aún no iniciados','clock')}${metric('En ejecución',records.filter(r=>r.controlStatus==='En ejecución').length,'Controles en progreso','trending')}${metric('Verificados',records.filter(r=>r.controlStatus==='Verificado').length,'Con evidencia validada','check')}</div>
+      <div class="treatment-list">${sorted.map(r=>`<div class="card treatment-card"><div class="treatment-top"><span class="id-cell">${riskRef(r)}</span>${pill(r.controlStatus)}</div>
+        <div class="treatment-title">${esc(r.event)}</div><div class="treatment-desc">${esc(r.controls || 'Sin controles registrados')}</div>
+        <div class="treatment-meta"><div><span class="meta-label">RESPONSABLE</span><div class="meta-value">${esc(r.owner||'Sin asignar')}</div></div><div><span class="meta-label">PLAZO DESDE APROBACIÓN</span><div class="meta-value">${r.dueDays?`${r.dueDays} días`:'Sin definir'}</div></div></div>
+        <div class="treatment-bottom"><span style="font-size:11px;color:#7f929d">Riesgo residual: ${pill(evaluation(r,true).level)}</span><button type="button" class="text-link" data-edit="${esc(r.id)}">Editar ${icon('edit',13)}</button></div></div>`).join('')||'<div class="card empty">Sin tratamientos. Agregá un registro nuevo.</div>'}</div>
+    </div>`;
+  }
+
+  function renderMetodologia(){
+    const prow=[['1','Baja','Menos de 0,2 incidentes/año (< 1 cada 5 años)'],['2','Media','De 0,2 a menos de 1 incidente/año'],['3','Alta','De 1 a menos de 3 incidentes/año'],['4','Muy alta','De 3 a menos de 6 incidentes/año'],['5','Crítica','6 o más incidentes/año']];
+    const irow=[['1','Bajo','Menos de ₡250.000'],['2','Medio','₡250.000 a menos de ₡1.000.000'],['3','Alto','₡1.000.000 a menos de ₡5.000.000'],['4','Muy alto','₡5.000.000 a menos de ₡15.000.000'],['5','Crítico','₡15.000.000 o más']];
+    const tab=(rows)=>`<table class="scale-table"><thead><tr><th>VALOR</th><th>NIVEL</th><th>CRITERIO</th></tr></thead><tbody>${rows.map(x=>`<tr><td class="scale-number">${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('')}</tbody></table>`;
+    return `<div class="page-container">${titleBlock('CRITERIOS Y ALCANCE','Metodología de evaluación','Escalas y criterios utilizados para evaluar los riesgos de InnovaTech Solutions S.A.')}
+      <div class="scale-grid"><section class="card section-card">${sectionTitle('Escala de probabilidad','Frecuencia estimada de incidentes por año')}${tab(prow)}</section><section class="card section-card">${sectionTitle('Escala de impacto','Pérdida económica estimada por incidente')}${tab(irow)}</section></div>
+      <div class="content-grid" style="margin-top:20px"><section class="card section-card">${sectionTitle('Cálculo y clasificación','El valor y el color tienen funciones diferentes')}<div class="example-formula">Puntuación = Probabilidad (1–5) × Impacto (1–5)</div>
+        <ol class="method-list"><li>Se calcula la probabilidad a partir de la frecuencia anual estimada.</li><li>Se calcula el impacto a partir de la pérdida económica esperada por incidente.</li><li>Se multiplican las puntuaciones para obtener el valor de riesgo de 1 a 25.</li><li>El <strong>nivel de riesgo se lee directamente en la matriz coloreada</strong>, no por umbrales numéricos generales.</li><li>Se registra un riesgo residual <strong>proyectado</strong> para el escenario posterior a los controles.</li><li>Se revisan responsable, estado, fechas y evidencias de cada registro.</li></ol>
+      </section><section class="card section-card">${sectionTitle('Contexto de InnovaTech','Alcance organizacional')}<p class="page-sub">Empresa de desarrollo de software y consultoría tecnológica con 30 colaboradores, ubicada en San José, Costa Rica. Atiende clientes de los sectores financiero y salud.</p><div class="stat-bullets" style="margin-top:17px"><div class="stat-bullet"><i></i><div><strong>Activos</strong><p>Repositorios, bases de datos, servicios en la nube, equipos corporativos e infraestructura de soporte.</p></div></div><div class="stat-bullet"><i></i><div><strong>Evaluación</strong><p>Probabilidad por frecuencia anual e impacto por pérdida económica estimada.</p></div></div><div class="stat-bullet"><i></i><div><strong>Seguimiento</strong><p>Controles, responsables, estados y próximas revisiones por riesgo.</p></div></div></div></section></div>
+      <div class="card section-card">${sectionTitle('Administración de datos','Importá un respaldo JSON o restablecé el catálogo original')}<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="button button-secondary" data-action="export-json">${icon('download')} Descargar respaldo JSON</button><button type="button" class="button button-secondary" data-action="import-json">${icon('layers')} Importar JSON</button><button type="button" class="button button-danger" data-action="reset-data">${icon('refresh')} Restaurar datos iniciales</button></div><p class="page-sub" style="margin-top:14px">Los cambios se guardan en este navegador. Para trasladarlos a otro equipo, exportá e importá el respaldo JSON.</p></div>
+    </div>`;
+  }
+  const titles={panel:'Panel general',registro:'Registro de riesgos',matriz:'Matriz 5 × 5',tratamientos:'Tratamientos',metodologia:'Metodología'};
+  const renderers={panel:renderPanel,registro:renderRegistro,matriz:renderMatriz,tratamientos:renderTratamientos,metodologia:renderMetodologia};
+  function render(){
+    document.querySelector('#mainContent').innerHTML=renderers[activeView]();
+    document.getElementById('breadcrumbTitle').textContent=titles[activeView];
+    document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.nav===activeView));
+    document.getElementById('navRiskCount').textContent=records.length;
+    document.title=`${titles[activeView]} · InnovaTech Risk Control V3.1`;
+    updatePresentationBar();
+    updateDashboardClock();
+  }
+
+  function updateDashboardClock(){
+    const d=document.getElementById('dashboardClock'), t=document.getElementById('dashboardTime');
+    if(!d || !t)return;
+    const now=new Date();
+    d.textContent=now.toLocaleDateString('es-CR',{year:'numeric',month:'long',day:'numeric'});
+    t.textContent=now.toLocaleTimeString('es-CR',{hour:'2-digit',minute:'2-digit'});
+  }
+  function updatePresentationBar(){
+    const bar=document.getElementById('presentationBar');
+    if(!bar)return;
+    bar.classList.toggle('hidden',!presentationMode);
+    document.body.classList.toggle('presentation-active',presentationMode);
+    if(!presentationMode)return;
+    const ix=Math.max(0,presentationSequence.findIndex(s=>s.view===activeView));
+    document.getElementById('presentationCount').textContent=`${String(ix+1).padStart(2,'0')} / ${String(presentationSequence.length).padStart(2,'0')}`;
+    document.getElementById('presentationPrompt').textContent=presentationSequence[ix].name;
+    const prev=document.querySelector('[data-presentation="prev"]');
+    const next=document.querySelector('[data-presentation="next"]');
+    if(prev)prev.disabled=ix===0;
+    if(next)next.textContent=ix===presentationSequence.length-1?'Volver al inicio ↻':'Siguiente →';
+  }
+  function presentationAction(action){
+    if(action==='exit'){presentationMode=false;updatePresentationBar();return;}
+    if(action==='start'){
+      presentationMode=true;
+      navigate('panel');
+      return;
+    }
+    if(!presentationMode)return;
+    const ix=Math.max(0,presentationSequence.findIndex(s=>s.view===activeView));
+    const nextIndex=action==='prev'?Math.max(0,ix-1):((ix+1)%presentationSequence.length);
+    navigate(presentationSequence[nextIndex].view);
+  }
+
+  function navigate(view){if(!renderers[view])return;activeView=view;render();window.location.hash=view;document.getElementById('sidebar').classList.remove('open');document.getElementById('mobileBackdrop').classList.remove('show');window.scrollTo({top:0,behavior:'instant'});}
+  function refreshRegistryRows(){if(activeView!=='registro')return;document.getElementById('riskTableBody').innerHTML=registryTableRows();document.getElementById('resultCount').innerHTML=`Mostrando <strong>${getFiltered().length}</strong> de ${records.length} registros`;}
+  function nextId(){const ids=records.map(r=>parseInt(r.id.slice(2),10)).filter(Number.isFinite);return `R-${String(Math.max(0,...ids)+1).padStart(3,'0')}`;}
+  function formField(name,label,value='',type='text',opts={}){
+    const id='form-'+name,full=opts.full?' full':'',required=opts.required?'required':'',min=opts.min!==undefined?`min="${opts.min}"`:'',step=opts.step?`step="${opts.step}"`:'',help=opts.help?`<div class="field-help">${esc(opts.help)}</div>`:'';
+    let element='';
+    if(type==='textarea')element=`<textarea id="${id}" name="${name}" ${required} maxlength="5000" rows="3">${esc(value)}</textarea>`;
+    else if(type==='select')element=`<select id="${id}" name="${name}">${(opts.options||[]).map(o=>`<option value="${esc(o)}"${value===o?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+    else element=`<input id="${id}" name="${name}" type="${type}" value="${esc(value)}" ${min} ${step} ${required} ${name==='id'?'pattern="R-[0-9]{3,}"':''} ${name==='assetId'?'pattern="A-[0-9]{2,}"':''} maxlength="300">`;
+    return `<div class="field${full}"><label for="${id}">${esc(label)}${required?' *':''}</label>${element}${help}</div>`;
+  }
+  function initialRisk(){return {id:nextId(),assetId:'A-'+String(records.length+1).padStart(2,'0'),asset:'',event:'',threat:'',vulnerability:'',frequency:0.5,loss:2500000,residualFrequency:0.15,residualLoss:2500000,treatment:'Mitigar',controls:'',owner:'',dueDays:15,controlStatus:'Propuesto',status:'Identificado',identified:toIso(),review:toIso(new Date(Date.now()+30*86400000)),notes:'',rationale:''};}
+  function formHTML(r,isEdit){
+    return `<div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="formModalTitle"><div class="modal-head"><div><h2 id="formModalTitle">${isEdit?`Editar riesgo ${esc(r.id)}`:'Registrar nuevo riesgo'}</h2><p>Completá la identificación, valoración y el tratamiento.</p></div><button type="button" class="icon-button" data-action="close-modal" aria-label="Cerrar">${icon('close')}</button></div>
+      <form id="riskForm" class="risk-form" style="min-height:0;display:flex;flex-direction:column;overflow:hidden"><div class="modal-body">
+      <fieldset class="form-section"><legend>01 · Identificación y activo</legend><div class="form-grid">
+        ${formField('id','ID del riesgo (R-001)',r.id,'text',{required:true})}${formField('assetId','ID del activo (A-01)',r.assetId,'text',{required:true})}
+        ${formField('asset','Activo afectado',r.asset,'text',{required:true,full:true})}
+        ${formField('event','Evento de riesgo',r.event,'text',{required:true,full:true})}
+        ${formField('threat','Amenaza',r.threat,'textarea',{required:true,full:true})}
+        ${formField('vulnerability','Vulnerabilidad',r.vulnerability,'textarea',{required:true,full:true})}
+      </div></fieldset>
+      <fieldset class="form-section"><legend>02 · Riesgo inherente</legend><div class="form-grid">
+        ${formField('frequency','Frecuencia estimada (veces/año)',r.frequency,'number',{required:true,min:0,step:'any',help:'Frecuencia anual de incidentes, no de simples intentos.'})}
+        ${formField('loss','Pérdida económica por incidente (₡)',r.loss,'number',{required:true,min:0,step:'any'})}
+      </div><div class="valuation-preview" id="inherentPreview" aria-live="polite"></div></fieldset>
+      <fieldset class="form-section"><legend>03 · Tratamiento y riesgo residual proyectado</legend><div class="form-grid">
+        ${formField('treatment','Estrategia',r.treatment,'select',{options:['Mitigar','Transferir','Aceptar','Evitar']})}
+        ${formField('controlStatus','Estado del control',r.controlStatus,'select',{options:['Propuesto','En ejecución','Implementado','Verificado']})}
+        ${formField('controls','Medidas de control propuestas',r.controls,'textarea',{full:true})}
+        ${formField('residualFrequency','Frecuencia posterior estimada (veces/año)',r.residualFrequency,'number',{required:true,min:0,step:'any'})}
+        ${formField('residualLoss','Pérdida posterior estimada (₡)',r.residualLoss,'number',{required:true,min:0,step:'any'})}
+      </div><div class="valuation-preview" id="residualPreview" aria-live="polite"></div></fieldset>
+      <fieldset class="form-section"><legend>04 · Responsable y seguimiento</legend><div class="form-grid">
+        ${formField('owner','Responsable / rol',r.owner,'text',{required:true,full:true})}
+        ${formField('dueDays','Plazo del control (días desde aprobación)',r.dueDays,'number',{required:true,min:0,step:'1'})}
+        ${formField('status','Estado del riesgo',r.status,'select',{options:['Identificado','En tratamiento','Mitigado','En observación','Cerrado']})}
+        ${formField('identified','Fecha de identificación',r.identified,'date',{required:true})}
+        ${formField('review','Próxima revisión',r.review,'date',{required:true})}
+        ${formField('rationale','Justificación de valoración',r.rationale,'textarea',{full:true})}
+        ${formField('notes','Notas / evidencia',r.notes,'textarea',{full:true})}
+      </div></fieldset></div>
+      <div class="modal-actions"><button type="button" class="button button-secondary" data-action="close-modal">Cancelar</button><button type="submit" class="button button-primary">${icon('check')} ${isEdit?'Guardar cambios':'Registrar riesgo'}</button></div></form>
+    </div></div>`;
+  }
+  function updatePreviews(){
+    const form=document.getElementById('riskForm');if(!form)return;
+    const f=Number(form.elements.frequency.value),l=Number(form.elements.loss.value),rf=Number(form.elements.residualFrequency.value),rl=Number(form.elements.residualLoss.value);
+    const data={frequency:Math.max(0,f||0),loss:Math.max(0,l||0),residualFrequency:Math.max(0,rf||0),residualLoss:Math.max(0,rl||0)};
+    for(const [id,res] of [['inherentPreview',false],['residualPreview',true]]){
+      const e=evaluation(data,res);
+      document.getElementById(id).innerHTML=`<span>Probabilidad <strong>${e.p}</strong> · Impacto <strong>${e.i}</strong></span><span>P × I = <strong>${e.score}</strong></span>${pill(e.level)} <span style="color:#879aa5;font-size:11px">${res?'Proyección posterior al control':'Evaluación antes de los controles'}</span>`;
+    }
+  }
+  function openForm(id=null){
+    const original=id?records.find(r=>r.id===id):null;
+    if(id&&!original){toast('No se encontró ese riesgo.','error');return;}
+    activeModalID=id;
+    document.getElementById('modalRoot').innerHTML=formHTML(original||initialRisk(),!!original);
+    document.body.style.overflow='hidden';updatePreviews();
+    document.getElementById('riskForm').addEventListener('submit', e=>{e.preventDefault();saveForm(e.currentTarget);});
+    document.getElementById('form-asset').focus();
+  }
+  function detailHTML(r){
+    const e=evaluation(r),a=evaluation(r,true);
+    return `<div class="modal-backdrop" id="modalBackdrop"><div class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle"><div class="modal-head"><div><h2 id="detailModalTitle">Detalle del riesgo</h2><p>${riskRef(r)} · Consulta de registro</p></div><button type="button" class="icon-button" data-action="close-modal" aria-label="Cerrar">${icon('close')}</button></div>
+      <div class="modal-body"><div class="detail-hero"><div><h3>${esc(r.event)}</h3><p>${esc(r.asset)}</p></div>${pill(r.status)}</div>
+      <div class="comparison"><div class="comparison-card"><small>Riesgo inherente</small><strong>${e.score}</strong>${pill(e.level)} <span class="kpi-inline">P${e.p} × I${e.i}</span></div><div class="comparison-card"><small>Residual proyectado</small><strong>${a.score}</strong>${pill(a.level)} <span class="kpi-inline">P${a.p} × I${a.i}</span></div></div>
+      <div class="details-grid"><div class="detail-box"><span>Amenaza</span><strong>${esc(r.threat)}</strong></div><div class="detail-box"><span>Vulnerabilidad</span><strong>${esc(r.vulnerability)}</strong></div>
+      <div class="detail-box"><span>Frecuencia / pérdida inherente</span><strong>${fmtNum(r.frequency)} al año · ${fmtMoney(r.loss)}</strong></div><div class="detail-box"><span>Frecuencia / pérdida residual</span><strong>${fmtNum(r.residualFrequency)} al año · ${fmtMoney(r.residualLoss)}</strong></div>
+      <div class="detail-box full"><span>Medidas de control (${esc(r.treatment)})</span><strong>${esc(r.controls||'Sin definir')}</strong></div>
+      <div class="detail-box"><span>Responsable</span><strong>${esc(r.owner||'Sin asignar')}</strong></div><div class="detail-box"><span>Plazo / estado del control</span><strong>${r.dueDays} días · ${esc(r.controlStatus)}</strong></div>
+      <div class="detail-box"><span>Identificación</span><strong>${fmtDate(r.identified)}</strong></div><div class="detail-box"><span>Próxima revisión</span><strong>${fmtDate(r.review)}</strong></div>
+      <div class="detail-box full"><span>Justificación</span><strong>${esc(r.rationale||'Sin documentar')}</strong></div><div class="detail-box full"><span>Notas y evidencia</span><strong>${esc(r.notes||'Sin notas')}</strong></div></div>
+</div><div class="modal-actions"><button type="button" class="button button-secondary" data-action="close-modal">Cerrar</button><button type="button" class="button button-primary" data-edit="${esc(r.id)}">${icon('edit')} Editar riesgo</button></div></div></div>`;
+  }
+  function openDetail(id){const r=records.find(x=>x.id===id);if(!r){toast('No se encontró ese riesgo.','error');return;}document.getElementById('modalRoot').innerHTML=detailHTML(r);document.body.style.overflow='hidden';}
+  function closeModal(){document.getElementById('modalRoot').innerHTML='';document.body.style.overflow='';activeModalID=null;}
+  function saveForm(form){
+    const data={};new FormData(form).forEach((v,k)=>data[k]=v);
+    let record;
+    try{record=normalizeRecord(data);}catch(err){toast(err.message,'error');return;}
+    if(records.some(r=>r.id===record.id && r.id!==activeModalID)){toast('Ese ID de riesgo ya existe. Debe ser único.','error');return;}
+    if(record.dueDays>3650){toast('El plazo no puede superar 3650 días.','error');return;}
+    const oldIndex=records.findIndex(r=>r.id===activeModalID);
+    if(oldIndex>=0)records[oldIndex]=record;else records.push(record);
+    store();closeModal();render();toast(oldIndex>=0?`Riesgo ${record.id} actualizado.`:`Riesgo ${record.id} registrado correctamente.`);
+  }
+  function deleteRisk(id){
+    const rec=records.find(r=>r.id===id);if(!rec)return;
+    if(!window.confirm(`¿Eliminar ${id} — ${rec.event}?\n\nEsta acción quitará el riesgo del registro y de las matrices. Exportá un respaldo si lo necesitás.`))return;
+    records=records.filter(r=>r.id!==id);store();render();toast(`${id} eliminado.`);
+  }
+  function downloadText(file,text,mime){
+    const blob=new Blob([text],{type:mime});const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
+  function exportJSON(){
+    const data={format:'innovatech-risk-control',version:1,exportedAt:new Date().toISOString(),organization:'InnovaTech Solutions S.A.',method:'matriz-5x5-por-casilla',risks:records};
+    downloadText('InnovaTech_respaldo_riesgos.json',JSON.stringify(data,null,2),'application/json;charset=utf-8');toast('Respaldo JSON descargado.');
+  }
+  function exportCSV(){
+    const cols=[['id','ID riesgo'],['assetId','ID activo'],['asset','Activo afectado'],['event','Evento de riesgo'],['threat','Amenaza'],['vulnerability','Vulnerabilidad'],['frequency','Frecuencia inherente/año'],['loss','Pérdida inherente CRC'],['p','Probabilidad inherente'],['i','Impacto inherente'],['score','P x I inherente'],['level','Nivel inherente'],['treatment','Tratamiento'],['controls','Controles propuestos'],['residualFrequency','Frecuencia residual/año'],['residualLoss','Pérdida residual CRC'],['rp','Probabilidad residual'],['ri','Impacto residual'],['rscore','P x I residual'],['rlevel','Nivel residual'],['owner','Responsable'],['dueDays','Plazo días'],['controlStatus','Estado del control'],['status','Estado del riesgo'],['identified','Fecha identificación'],['review','Próxima revisión'],['rationale','Justificación'],['notes','Notas']];
+    const csvValue=x=>{let s=String(x??'');if(/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+    const lines=[cols.map(c=>csvValue(c[1])).join(',')];
+    records.forEach(r=>{const e=evaluation(r),rr=evaluation(r,true);const expanded={...r,p:e.p,i:e.i,score:e.score,level:e.level,rp:rr.p,ri:rr.i,rscore:rr.score,rlevel:rr.level};lines.push(cols.map(([k])=>csvValue(expanded[k])).join(','));});
+    downloadText('InnovaTech_registro_riesgos.csv','\uFEFF'+lines.join('\r\n'),'text/csv;charset=utf-8');toast('Registro CSV descargado.');
+  }
+  function importJSON(file){
+    if(!file)return;if(file.size>4_000_000){toast('Archivo demasiado grande: máximo 4 MB.','error');return;}
+    const reader=new FileReader();reader.onload=()=>{
+      try{
+        const parsed=JSON.parse(reader.result);const raw=Array.isArray(parsed)?parsed:parsed.risks;
+        if(!Array.isArray(raw)||raw.length>1000)throw new Error('El JSON debe contener una lista de máximo 1000 riesgos.');
+        const list=raw.map(normalizeRecord);if(new Set(list.map(r=>r.id)).size!==list.length)throw new Error('El JSON contiene identificadores duplicados.');
+        if(!window.confirm(`Se importarán ${list.length} riesgos y reemplazarán los ${records.length} registros actuales de este navegador.\n\n¿Continuar?`))return;
+        records=list;filters={query:'',asset:'',level:'',status:'',owner:''};store();closeModal();render();toast(`${list.length} registros importados.`);
+      }catch(err){toast('No se pudo importar: '+err.message,'error');}
+    };reader.onerror=()=>toast('No se pudo leer el archivo.','error');reader.readAsText(file);
+  }
+  function resetData(){if(!window.confirm('¿Restaurar los 10 riesgos originales? Se perderán los cambios locales que no hayas exportado.'))return;records=deepCopy(SEED_RISKS);filters={query:'',asset:'',level:'',status:'',owner:''};store();render();toast('Se restauraron los datos iniciales.');}
+  function handleAction(action){
+    document.getElementById('exportMenu').classList.add('hidden');
+    if(action==='export-json')exportJSON();else if(action==='export-csv')exportCSV();else if(action==='import-json')document.getElementById('importFile').click();
+    else if(action==='reset-data')resetData();else if(action==='clear-filters'){filters={query:'',asset:'',level:'',status:'',owner:''};render();}
+    else if(action==='close-modal')closeModal();
+  }
+  function setupEvents(){
+    document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+    document.body.addEventListener('click',e=>{
+      const present=e.target.closest('[data-presentation]');if(present){e.preventDefault();presentationAction(present.dataset.presentation);return;}
+      const nav=e.target.closest('[data-nav]');if(nav){e.preventDefault();navigate(nav.dataset.nav);return;}
+      const view=e.target.closest('[data-open]');if(view){openDetail(view.dataset.open);return;}
+      const edit=e.target.closest('[data-edit]');if(edit){openForm(edit.dataset.edit);return;}
+      const del=e.target.closest('[data-delete]');if(del){deleteRisk(del.dataset.delete);return;}
+      const act=e.target.closest('[data-action]');if(act){handleAction(act.dataset.action);return;}
+      const mode=e.target.closest('[data-matrix-mode]');if(mode){matrixMode=mode.dataset.matrixMode;render();return;}
+      const sort=e.target.closest('[data-sort]');if(sort){sortDirection=sortKey===sort.dataset.sort?-sortDirection:1;sortKey=sort.dataset.sort;refreshRegistryRows();return;}
+      if(e.target.id==='modalBackdrop')closeModal();
+      if(!e.target.closest('.dropdown-wrap'))document.getElementById('exportMenu').classList.add('hidden');
+    });
+    document.getElementById('quickAdd').addEventListener('click',()=>openForm());
+    document.getElementById('exportToggle').addEventListener('click',()=>document.getElementById('exportMenu').classList.toggle('hidden'));
+    document.getElementById('menuToggle').addEventListener('click',()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('mobileBackdrop').classList.toggle('show');});
+    document.getElementById('mobileBackdrop').addEventListener('click',()=>{document.getElementById('sidebar').classList.remove('open');document.getElementById('mobileBackdrop').classList.remove('show');});
+    document.getElementById('importFile').addEventListener('change',e=>{importJSON(e.target.files[0]);e.target.value='';});
+    document.getElementById('modalRoot').addEventListener('input',e=>{if(['frequency','loss','residualFrequency','residualLoss'].includes(e.target.name))updatePreviews();});
+    const main=document.getElementById('mainContent');
+    main.addEventListener('input',e=>{if(e.target.id==='searchRisks'){filters.query=e.target.value;refreshRegistryRows();}});
+    main.addEventListener('change',e=>{const filterMap={filterAsset:'asset',filterLevel:'level',filterStatus:'status',filterOwner:'owner'};if(filterMap[e.target.id]){filters[filterMap[e.target.id]]=e.target.value;refreshRegistryRows();}});
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){
+        if(document.getElementById('modalRoot').innerHTML)closeModal();
+        else if(presentationMode)presentationAction('exit');
+        else document.getElementById('exportMenu').classList.add('hidden');
+      }
+      if(presentationMode && !document.getElementById('modalRoot').innerHTML && ['ArrowRight','ArrowLeft'].includes(e.key) && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){
+        e.preventDefault();presentationAction(e.key==='ArrowRight'?'next':'prev');
+      }
+    });
+    window.addEventListener('hashchange',()=>{const view=window.location.hash.replace('#','');if(renderers[view]&&view!==activeView){activeView=view;render();}});
+  }
+  restore();setupEvents();
+  setInterval(updateDashboardClock,60000);
+  const hash=window.location.hash.slice(1);if(renderers[hash])activeView=hash;else if(hash)history.replaceState(null,'','#panel');
+  render();
+  // Exposición controlada para pruebas automáticas; no modifica por sí sola el estado.
+  window.InnovaTechRiskControl={evaluation,pValue,iValue,matrix:MATRIX_LEVELS.map(x=>x.slice()),getSnapshot:()=>deepCopy(records),getView:()=>activeView};
+})();
+
+</script>
+</body>
+</html>
