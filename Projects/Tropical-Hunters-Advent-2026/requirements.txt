@@ -1,0 +1,6 @@
+# Dependencias de los scripts locales incluidos. Versiones no fijadas: no se probó su instalación en esta revisión.
+numpy
+scipy
+matplotlib
+Pillow
+cryptography

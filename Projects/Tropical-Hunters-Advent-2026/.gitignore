@@ -1,0 +1,38 @@
+# Local environments and Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+# Private CTF sources, solved outputs and working data
+evidencias/
+private/
+privado/
+outputs/
+*.pcap
+*.pcapng
+*.har
+*.eml
+*.enc
+*.bin
+*.jar
+*.zip
+*.tar.gz
+*.wav
+*.log
+*.tmp
+evidencia_recuperada.*
+nota_recuperada.*
+bitacora_recuperada.*
+imagen_recuperada.*
+beacon_recuperado.conf
+radio_polo*.wav
+dns_sospechoso.csv
+ordenes.txt
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
