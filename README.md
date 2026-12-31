@@ -22,6 +22,7 @@ Delivered and hardened a commercial website for a U.S. business on Cloudflare. V
 
 | Case study | Practical outcomes | Documentation |
 | --- | --- | --- |
+| [Tropical Hunters Advent CTF 2026](Projects/Tropical-Hunters-Advent-2026/README.md) | 24 labs completed and documented in a private working portfolio; practice in DFIR, network defense, application security, reversing and cryptography | [Public project summary](https://fab-fallas.github.io/Cybersecurity-Portfolio/tropical-hunters.html) |
 | [Security Operations & Threat Detection](SOC-Lab/README.md) | SIEM telemetry, custom SSH correlation, alert investigation and automated firewall containment | Two featured cases and five investigations |
 | [Enterprise Network Security](Projects/Enterprise-Network-Security/README.md) | Two OPNsense firewalls, segmented networks, WireGuard and Suricata IDS/IPS | Detailed case study; evidence images pending |
 | [Enterprise Active Directory & Security](Projects/Active-Directory-Security/README.md) | Domain controller, DNS, security groups and GPO; separate 50-user enterprise implementation reported | Foundation lab documented; enterprise evidence pending |
